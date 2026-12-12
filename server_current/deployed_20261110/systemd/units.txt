@@ -1,0 +1,53 @@
+### /etc/systemd/system/vkr-sandbox.service.d/no-deadline.conf
+[Service]
+ExecStart=
+ExecStart=/opt/vkr-sandbox/venv/bin/python -u -m live run --out /var/lib/vkr-sandbox/forward --interval 60 --start-date ${VKR_START_DATE} --no-end-date
+### /etc/systemd/system/vkr-sandbox.service.d/order-price-fix.conf
+# 2026-11-10: since 09.11 the sandbox reports executedOrderPrice per share for lot > 1; see /opt/vkr-sandbox/sandbox_fixes/order_price.py
+[Service]
+ExecStart=
+ExecStart=/opt/vkr-sandbox/venv/bin/python -u -m sandbox_fixes.run_live run --out /var/lib/vkr-sandbox/forward --interval 60 --start-date ${VKR_START_DATE} --no-end-date
+### /etc/systemd/system/vkr-sandbox.service.d/six-models.conf
+[Service]
+Environment=VKR_POLICY_BUNDLE=/opt/vkr-sandbox/live/assets/six_models_20261027
+### /etc/systemd/system/vkr-dashboard.service.d/conc31.conf
+[Service]
+ExecStart=
+ExecStart=/opt/vkr-sandbox/venv/bin/python -u -m forward_dashboard --state /var/lib/vkr-sandbox/forward --extra-state /var/lib/vkr-conc31/forward --prices /var/lib/vkr-conc31/forward/feed --market /var/lib/vkr-monitor/quotes.json --port 8080
+ReadOnlyPaths=/var/lib/vkr-conc31
+### /etc/systemd/system/vkr-conc31.service
+[Unit]
+Description=VKR concentrated top-6 SAC PPO TD3 (16 seeds each) forward run (sandbox only)
+Wants=network-online.target
+After=network-online.target vkr-sandbox.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=vkr-bot
+Group=vkr-bot
+WorkingDirectory=/opt/vkr-conc31-20261106/code
+EnvironmentFile=/etc/vkr-sandbox.env
+Environment=PYTHONUNBUFFERED=1 PYTHONIOENCODING=utf-8 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+Environment=VKR_RUNTIME_CACHE=/var/lib/vkr-conc31/cache
+ExecStart=/opt/vkr-sandbox/venv/bin/python -u -m research.forward_conc31.live_runner run --out /var/lib/vkr-conc31/forward --package /opt/vkr-conc31-20261106/package --snapshot /opt/vkr-conc31-20261106/package/snapshot --interval 60 --start-date 2026-11-06
+Restart=on-failure
+RestartSec=30s
+TimeoutStopSec=180
+KillSignal=SIGTERM
+Nice=10
+MemoryAccounting=true
+MemoryMax=300M
+CPUQuota=40%
+TasksMax=32
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/vkr-conc31
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LogRateLimitIntervalSec=60s
+LogRateLimitBurst=20
+
+[Install]
+WantedBy=multi-user.target

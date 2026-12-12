@@ -1,0 +1,818 @@
+{
+  "version": 2,
+  "vintage": 2026,
+  "roles": [
+    "sac_primary",
+    "ppo_reference",
+    "td3_reference",
+    "buy_hold"
+  ],
+  "policies": {
+    "sac_primary": {
+      "algorithm": "sac",
+      "actors": [
+        {
+          "file": "sac_seed0_rank0.npz",
+          "layers": [
+            {
+              "op": "linear",
+              "weight": "w0",
+              "bias": "b0"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w2",
+              "bias": "b2"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w4",
+              "bias": "b4"
+            },
+            {
+              "op": "tanh"
+            }
+          ],
+          "max_action_error": 5.066394805908203e-07
+        },
+        {
+          "file": "sac_seed0_rank1.npz",
+          "layers": [
+            {
+              "op": "linear",
+              "weight": "w0",
+              "bias": "b0"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w2",
+              "bias": "b2"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w4",
+              "bias": "b4"
+            },
+            {
+              "op": "tanh"
+            }
+          ],
+          "max_action_error": 2.682209014892578e-07
+        },
+        {
+          "file": "sac_seed1_rank0.npz",
+          "layers": [
+            {
+              "op": "linear",
+              "weight": "w0",
+              "bias": "b0"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w2",
+              "bias": "b2"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w4",
+              "bias": "b4"
+            },
+            {
+              "op": "tanh"
+            }
+          ],
+          "max_action_error": 5.066394805908203e-07
+        },
+        {
+          "file": "sac_seed1_rank1.npz",
+          "layers": [
+            {
+              "op": "linear",
+              "weight": "w0",
+              "bias": "b0"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w2",
+              "bias": "b2"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w4",
+              "bias": "b4"
+            },
+            {
+              "op": "tanh"
+            }
+          ],
+          "max_action_error": 7.599592208862305e-07
+        },
+        {
+          "file": "sac_seed2_rank0.npz",
+          "layers": [
+            {
+              "op": "linear",
+              "weight": "w0",
+              "bias": "b0"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w2",
+              "bias": "b2"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w4",
+              "bias": "b4"
+            },
+            {
+              "op": "tanh"
+            }
+          ],
+          "max_action_error": 2.980232238769531e-07
+        },
+        {
+          "file": "sac_seed2_rank1.npz",
+          "layers": [
+            {
+              "op": "linear",
+              "weight": "w0",
+              "bias": "b0"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w2",
+              "bias": "b2"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w4",
+              "bias": "b4"
+            },
+            {
+              "op": "tanh"
+            }
+          ],
+          "max_action_error": 6.556510925292969e-07
+        },
+        {
+          "file": "sac_seed3_rank0.npz",
+          "layers": [
+            {
+              "op": "linear",
+              "weight": "w0",
+              "bias": "b0"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w2",
+              "bias": "b2"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w4",
+              "bias": "b4"
+            },
+            {
+              "op": "tanh"
+            }
+          ],
+          "max_action_error": 5.662441253662109e-07
+        },
+        {
+          "file": "sac_seed3_rank1.npz",
+          "layers": [
+            {
+              "op": "linear",
+              "weight": "w0",
+              "bias": "b0"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w2",
+              "bias": "b2"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w4",
+              "bias": "b4"
+            },
+            {
+              "op": "tanh"
+            }
+          ],
+          "max_action_error": 2.682209014892578e-07
+        }
+      ],
+      "temperature": 5,
+      "operator": "mean"
+    },
+    "ppo_reference": {
+      "algorithm": "ppo",
+      "actors": [
+        {
+          "file": "ppo_seed0_rank0.npz",
+          "layers": [
+            {
+              "op": "linear",
+              "weight": "w0",
+              "bias": "b0"
+            },
+            {
+              "op": "tanh"
+            },
+            {
+              "op": "linear",
+              "weight": "w2",
+              "bias": "b2"
+            },
+            {
+              "op": "tanh"
+            },
+            {
+              "op": "linear",
+              "weight": "w4",
+              "bias": "b4"
+            },
+            {
+              "op": "clip"
+            }
+          ],
+          "max_action_error": 2.1420419216156006e-08
+        },
+        {
+          "file": "ppo_seed0_rank1.npz",
+          "layers": [
+            {
+              "op": "linear",
+              "weight": "w0",
+              "bias": "b0"
+            },
+            {
+              "op": "tanh"
+            },
+            {
+              "op": "linear",
+              "weight": "w2",
+              "bias": "b2"
+            },
+            {
+              "op": "tanh"
+            },
+            {
+              "op": "linear",
+              "weight": "w4",
+              "bias": "b4"
+            },
+            {
+              "op": "clip"
+            }
+          ],
+          "max_action_error": 3.725290298461914e-08
+        },
+        {
+          "file": "ppo_seed1_rank0.npz",
+          "layers": [
+            {
+              "op": "linear",
+              "weight": "w0",
+              "bias": "b0"
+            },
+            {
+              "op": "tanh"
+            },
+            {
+              "op": "linear",
+              "weight": "w2",
+              "bias": "b2"
+            },
+            {
+              "op": "tanh"
+            },
+            {
+              "op": "linear",
+              "weight": "w4",
+              "bias": "b4"
+            },
+            {
+              "op": "clip"
+            }
+          ],
+          "max_action_error": 4.6566128730773926e-08
+        },
+        {
+          "file": "ppo_seed1_rank1.npz",
+          "layers": [
+            {
+              "op": "linear",
+              "weight": "w0",
+              "bias": "b0"
+            },
+            {
+              "op": "tanh"
+            },
+            {
+              "op": "linear",
+              "weight": "w2",
+              "bias": "b2"
+            },
+            {
+              "op": "tanh"
+            },
+            {
+              "op": "linear",
+              "weight": "w4",
+              "bias": "b4"
+            },
+            {
+              "op": "clip"
+            }
+          ],
+          "max_action_error": 2.514570951461792e-08
+        },
+        {
+          "file": "ppo_seed2_rank0.npz",
+          "layers": [
+            {
+              "op": "linear",
+              "weight": "w0",
+              "bias": "b0"
+            },
+            {
+              "op": "tanh"
+            },
+            {
+              "op": "linear",
+              "weight": "w2",
+              "bias": "b2"
+            },
+            {
+              "op": "tanh"
+            },
+            {
+              "op": "linear",
+              "weight": "w4",
+              "bias": "b4"
+            },
+            {
+              "op": "clip"
+            }
+          ],
+          "max_action_error": 3.3527612686157227e-08
+        },
+        {
+          "file": "ppo_seed2_rank1.npz",
+          "layers": [
+            {
+              "op": "linear",
+              "weight": "w0",
+              "bias": "b0"
+            },
+            {
+              "op": "tanh"
+            },
+            {
+              "op": "linear",
+              "weight": "w2",
+              "bias": "b2"
+            },
+            {
+              "op": "tanh"
+            },
+            {
+              "op": "linear",
+              "weight": "w4",
+              "bias": "b4"
+            },
+            {
+              "op": "clip"
+            }
+          ],
+          "max_action_error": 2.9802322387695312e-08
+        },
+        {
+          "file": "ppo_seed3_rank0.npz",
+          "layers": [
+            {
+              "op": "linear",
+              "weight": "w0",
+              "bias": "b0"
+            },
+            {
+              "op": "tanh"
+            },
+            {
+              "op": "linear",
+              "weight": "w2",
+              "bias": "b2"
+            },
+            {
+              "op": "tanh"
+            },
+            {
+              "op": "linear",
+              "weight": "w4",
+              "bias": "b4"
+            },
+            {
+              "op": "clip"
+            }
+          ],
+          "max_action_error": 4.0978193283081055e-08
+        },
+        {
+          "file": "ppo_seed3_rank1.npz",
+          "layers": [
+            {
+              "op": "linear",
+              "weight": "w0",
+              "bias": "b0"
+            },
+            {
+              "op": "tanh"
+            },
+            {
+              "op": "linear",
+              "weight": "w2",
+              "bias": "b2"
+            },
+            {
+              "op": "tanh"
+            },
+            {
+              "op": "linear",
+              "weight": "w4",
+              "bias": "b4"
+            },
+            {
+              "op": "clip"
+            }
+          ],
+          "max_action_error": 3.3527612686157227e-08
+        }
+      ],
+      "temperature": 3,
+      "operator": "mean"
+    },
+    "td3_reference": {
+      "algorithm": "td3",
+      "actors": [
+        {
+          "file": "td3_seed0_rank0.npz",
+          "layers": [
+            {
+              "op": "linear",
+              "weight": "w0",
+              "bias": "b0"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w2",
+              "bias": "b2"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w4",
+              "bias": "b4"
+            },
+            {
+              "op": "tanh"
+            }
+          ],
+          "max_action_error": 8.940696716308594e-07
+        },
+        {
+          "file": "td3_seed0_rank1.npz",
+          "layers": [
+            {
+              "op": "linear",
+              "weight": "w0",
+              "bias": "b0"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w2",
+              "bias": "b2"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w4",
+              "bias": "b4"
+            },
+            {
+              "op": "tanh"
+            }
+          ],
+          "max_action_error": 8.754432201385498e-07
+        },
+        {
+          "file": "td3_seed1_rank0.npz",
+          "layers": [
+            {
+              "op": "linear",
+              "weight": "w0",
+              "bias": "b0"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w2",
+              "bias": "b2"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w4",
+              "bias": "b4"
+            },
+            {
+              "op": "tanh"
+            }
+          ],
+          "max_action_error": 8.493661880493164e-07
+        },
+        {
+          "file": "td3_seed1_rank1.npz",
+          "layers": [
+            {
+              "op": "linear",
+              "weight": "w0",
+              "bias": "b0"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w2",
+              "bias": "b2"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w4",
+              "bias": "b4"
+            },
+            {
+              "op": "tanh"
+            }
+          ],
+          "max_action_error": 7.748603820800781e-07
+        },
+        {
+          "file": "td3_seed2_rank0.npz",
+          "layers": [
+            {
+              "op": "linear",
+              "weight": "w0",
+              "bias": "b0"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w2",
+              "bias": "b2"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w4",
+              "bias": "b4"
+            },
+            {
+              "op": "tanh"
+            }
+          ],
+          "max_action_error": 7.450580596923828e-07
+        },
+        {
+          "file": "td3_seed2_rank1.npz",
+          "layers": [
+            {
+              "op": "linear",
+              "weight": "w0",
+              "bias": "b0"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w2",
+              "bias": "b2"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w4",
+              "bias": "b4"
+            },
+            {
+              "op": "tanh"
+            }
+          ],
+          "max_action_error": 6.258487701416016e-07
+        },
+        {
+          "file": "td3_seed3_rank0.npz",
+          "layers": [
+            {
+              "op": "linear",
+              "weight": "w0",
+              "bias": "b0"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w2",
+              "bias": "b2"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w4",
+              "bias": "b4"
+            },
+            {
+              "op": "tanh"
+            }
+          ],
+          "max_action_error": 2.980232238769531e-07
+        },
+        {
+          "file": "td3_seed3_rank1.npz",
+          "layers": [
+            {
+              "op": "linear",
+              "weight": "w0",
+              "bias": "b0"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w2",
+              "bias": "b2"
+            },
+            {
+              "op": "relu"
+            },
+            {
+              "op": "linear",
+              "weight": "w4",
+              "bias": "b4"
+            },
+            {
+              "op": "tanh"
+            }
+          ],
+          "max_action_error": 4.172325134277344e-07
+        }
+      ],
+      "temperature": 5,
+      "operator": "mean"
+    }
+  },
+  "files": {
+    "sac_seed0_rank0.npz": "b2e097ea752d8829bbcdb213c1bb6edfac5c29a21d2bd8e27f19d1c12a03e548",
+    "sac_seed0_rank1.npz": "fad37438133446d90b49189a87a82354929176ffd833b6759ddf5e28769c7b03",
+    "sac_seed1_rank0.npz": "24d170a6098b1c2d0173f9d3b96f904f608a97eb30997db9e3f74a14baba45ec",
+    "sac_seed1_rank1.npz": "4745425bd4697f9f793b3cde4e87afa66450e2cfc2f90df7f6ef930315f6e987",
+    "sac_seed2_rank0.npz": "787b4f3b1b5178a49da7fabb3ffffec7ec465d01513f1968e8e6bcf2cb39a49a",
+    "sac_seed2_rank1.npz": "61ed63267c8ecc93ddd72625fbf2b611e349767345209c511c9c0925387159cf",
+    "sac_seed3_rank0.npz": "27ae380773c3f6f62ad0073fe443eafed0e451a539e4b65edc1b6b7f3a05444a",
+    "sac_seed3_rank1.npz": "4fff5f2f1b95eedf784666060f1ad31b3ec11136f274286006caad81bf7db430",
+    "ppo_seed0_rank0.npz": "26b94fdaa8ae08f9e45fa6e70800ff3d8c740e396ad168220ed54d09fdebfa91",
+    "ppo_seed0_rank1.npz": "fbbf37cd467f0e50776beff173ba9fce763d4766902143415c84fac755145b4c",
+    "ppo_seed1_rank0.npz": "32dc8136171f9f6d3945b0a10104d69a152400d7b5ab6d306184a58f749c991e",
+    "ppo_seed1_rank1.npz": "5c26a6bf13927f09dc553f84cd75c6609fc739c885bc0c936b1c04ed8de44c60",
+    "ppo_seed2_rank0.npz": "f71a1e98fa0c421bd27084a27f2b16512b4a0f222e02ba9dbfe2c912b338f854",
+    "ppo_seed2_rank1.npz": "0eca4cc26647892a37686a013a5f63db5497701d4099bbc2cab2b5a9c9094777",
+    "ppo_seed3_rank0.npz": "c041be4e1fb32ab1b840bdc8c301b8f7f7af9c54321a1badf1ce9ed7d065968b",
+    "ppo_seed3_rank1.npz": "24a4886d83bd263a1f62b5f9552585619646602d1b8c962620d6282d116f8a27",
+    "td3_seed0_rank0.npz": "2ff3ad0fd87743c93373d6d2d5c0216f746ca6115e96943588fd442aec7e4a99",
+    "td3_seed0_rank1.npz": "8dc12d56409787c79e838e3a737cfabd5284135855b59ada26caab3419d58b86",
+    "td3_seed1_rank0.npz": "9b4222cf7aebcb27dd78018ceeb023425449f4310ef2c452a018a91fc87078e9",
+    "td3_seed1_rank1.npz": "0fdf431dc77760f5de34022b781e9e1ca6be2ce11cb8c7f2837f60766044ee89",
+    "td3_seed2_rank0.npz": "89035ee2a3a4fb9c9b7d00d823e50907e3c363eb284e137500388e24883f4318",
+    "td3_seed2_rank1.npz": "c9227fb7c5c9d08bd9f0e02d5f4fb804d406d59c39b12f3e769f2f0c5e4a903a",
+    "td3_seed3_rank0.npz": "67d526222b1595c0217c8e721472978a83c937962406b4f79fda9bf6bf66dd01",
+    "td3_seed3_rank1.npz": "b68075daf310ad48bdfe47a28da177b887b8e7d35fc887c1b177895e1be49fcc",
+    "normalization.json": "347c5b6f08ff2cbc72324f52d4cbd4c66be8d1416d5c34f7bc7d3a98c6cd0bc5"
+  },
+  "source_models": {
+    "results_robust_stock_future_check\\2026\\sac\\seed0\\model_1024.zip": "67acd834d17c6b16a31aa5b3c6cd4ac826e13342d290b49c73bb161d1ac3dc77",
+    "results_robust_stock_future_check\\2026\\sac\\seed0\\model_512.zip": "d938d65fb99abbe9e99998fc4e0c51a150038311ef8d0ecd56bb6905bd0e1a9a",
+    "results_robust_stock_future_check\\2026\\sac\\seed1\\model_1024.zip": "5d5e93330667209857ccfd69e970c7a88dd77dc99e45181a29dcc2606db6736b",
+    "results_robust_stock_future_check\\2026\\sac\\seed1\\model_1536.zip": "91e6a397469c29faa2552754c9584eb958e8e040a23548d286fe66c89483fae7",
+    "results_robust_stock_future_seeds23\\2026\\sac\\seed2\\model_512.zip": "e191c53942c6197b0e7bbf1baebe7357aa4cc5135bc520356c59933cd77249c0",
+    "results_robust_stock_future_seeds23\\2026\\sac\\seed2\\model_1536.zip": "f434c2111b2705d502e9985c6dc9fd183287ff815a1247930fb0ba4ee09de69a",
+    "results_robust_stock_future_seeds23\\2026\\sac\\seed3\\model_1024.zip": "1405d72ea1c656f65bbdb8ef81ac9b3d7cfb668feafa0d394410282b3789ed3a",
+    "results_robust_stock_future_seeds23\\2026\\sac\\seed3\\model_512.zip": "030763ce5fa792786e227b0f898abea3ed8334a9b205e051c358ae6f424faa11",
+    "results_robust_stock_future_check\\2026\\ppo\\seed0\\model_512.zip": "afeb50293540e9db0f32ad637d90fc4c0502b5fb541aa1eb556d21c18d5049a9",
+    "results_robust_stock_future_check\\2026\\ppo\\seed0\\model_1024.zip": "909ffe1d409598b5f02e7ffa558a6f513322bf52e7cab888017d7c76403e57cf",
+    "results_robust_stock_future_check\\2026\\ppo\\seed1\\model_2048.zip": "ae133ba1345565566aa1f2791d2e5d056f308092e46fde5a4a3f3ddb9d459914",
+    "results_robust_stock_future_check\\2026\\ppo\\seed1\\model_1024.zip": "25c65be8f14566f942311f85911e27edb9485a3d1d07ef3a20b43606c3da014d",
+    "results_robust_stock_future_seeds23\\2026\\ppo\\seed2\\model_2048.zip": "4a377b75c81249ed100b1e653237b462ff20757af976c6aa0d7e2c3bff36e829",
+    "results_robust_stock_future_seeds23\\2026\\ppo\\seed2\\model_1536.zip": "fd9ab097ac772ff4cc2abe4dad720c65a7ffcea592d9ff84dffc6b72ad10b0d3",
+    "results_robust_stock_future_seeds23\\2026\\ppo\\seed3\\model_2048.zip": "35b737ac47f746ee34966536bc10ba897b98681219011977f9cb604b3cf049a1",
+    "results_robust_stock_future_seeds23\\2026\\ppo\\seed3\\model_1536.zip": "61d7d198cc32ec6787ab0f9a0ad5a5adbe3984b46453ca9f1a39a58bb779161f",
+    "results_robust_stock_future_check\\2026\\td3\\seed0\\model_1024.zip": "15c9fb419f7055522a6770db8acdfa1f88afa6c83a330ddb334e057d017a62ae",
+    "results_robust_stock_future_check\\2026\\td3\\seed0\\model_2048.zip": "041d42be5b90e47ebe494c282b8f40ff6eaed0c167edad5709d246b14d64f59f",
+    "results_robust_stock_future_check\\2026\\td3\\seed1\\model_1536.zip": "cc9289593c32c607578f44ea51d3030ce78970efebe59275ad52f88a7eed763c",
+    "results_robust_stock_future_check\\2026\\td3\\seed1\\model_2048.zip": "ce80eeb70568ebd8cd5ed67029d6d09c5799237235b9d3dee18c4593f561377c",
+    "results_robust_stock_future_seeds23\\2026\\td3\\seed2\\model_2048.zip": "ff43716100001aed2a8bef53aa52e127e606b8de8a21917004c0307de977c204",
+    "results_robust_stock_future_seeds23\\2026\\td3\\seed2\\model_1536.zip": "00649f5b36b2df5921f222f6fbdf53bcab106bdb18b740cbd47f149f49fd8e48",
+    "results_robust_stock_future_seeds23\\2026\\td3\\seed3\\model_512.zip": "ea268f9f40f2cc3bd6cc44eec31db8049c147a3549e1aa5111ca970050110b91",
+    "results_robust_stock_future_seeds23\\2026\\td3\\seed3\\model_1024.zip": "9d753c49f3435ef3b533b248c24b780551699dc9409dd6bcd069bcc55ab83633"
+  },
+  "selection_sha256": "2c3db4e1ef88a0fd43f5e4f55dfbd5291168ea829faf3699a35ec56ef18e0590",
+  "decision_sessions": 21,
+  "deadband": 0.2,
+  "initial_capital": 100000,
+  "commission": 0.003,
+  "slippage": 0.0005,
+  "fund_target_cap": 0.15,
+  "reserve_rub": 1000,
+  "primary": "SAC matched mean ensemble; causal validation-selected temperature5 for2026; no refinements",
+  "references": "PPO and TD3, same cohort and procedure; equal-stock buy-and-hold",
+  "backend": "NumPy deterministic actor inference; original trained weights retained",
+  "sha256": "5a74a7281f697bf50a1609a4e806490e1240469af5510bb9527156e6786f5c1c"
+}

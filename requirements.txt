@@ -1,0 +1,5 @@
+numpy
+pandas
+requests
+certifi
+python-dotenv

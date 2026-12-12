@@ -1,0 +1,147 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Наблюдение за агентами · песочница</title>
+<style>
+body{font:16px system-ui,sans-serif;background:#ffffff;color:#202020;max-width:1150px;margin:32px auto;padding:0 20px}h1{font-size:27px}h2{font-size:21px;margin-top:35px}p{color:#555555;line-height:1.6}.box{background:#ffffff;padding:18px;border:1px solid #dddddd;border-radius:0;margin:15px 0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:12px;text-align:right;border-bottom:1px solid #dddddd}td:first-child,th:first-child{text-align:left}th{color:#333333}#error{color:#b42318}svg{width:100%;height:230px}.legend{display:flex;gap:20px;flex-wrap:wrap}.small{font-size:14px}a{color:#1558a6}
+@media print{body{max-width:none;margin:0;font-size:11pt}.scroll{overflow:visible}.box{break-inside:avoid}h2{break-after:avoid}tr{break-inside:avoid}}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.tabs button{background:white;border:1px solid #ccc;padding:11px 16px;font:inherit;cursor:pointer}.tabs button.active{background:#202020;color:white;border-color:#202020}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.card{border:1px solid #ddd;padding:16px}.card span{display:block;color:#555;font-size:13px;margin-bottom:8px}.card strong{font-size:22px;font-weight:600}.positive{color:#087340}.negative{color:#b42318}#holding-details{font-size:13px}#holding-details td,#holding-details th{padding:12px 9px}#holding-details th{white-space:normal;min-width:70px}#market-time{font-size:14px}.note{border-left:3px solid #aaa;padding-left:12px}body{max-width:1320px}#orders td,#orders th{padding:10px 8px}#orders th{white-space:normal;vertical-align:bottom}.filters{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}#backtest th{white-space:normal;vertical-align:bottom;min-width:90px}#backtest td,#backtest th{padding:10px 8px}.filters input,.filters select{font:inherit;padding:8px 10px;border:1px solid #ccc;background:#fff;min-width:180px}
+.scroll:has(#metrics){padding-top:230px;margin-top:-230px}.sharpe-help{position:relative;cursor:help}.sharpe-help .tooltip{display:none;position:absolute;z-index:20;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(390px,80vw);padding:14px 16px;background:rgba(255,255,255,.97);color:#111;border:1px solid #aaa;border-radius:5px;box-shadow:0 3px 12px rgba(0,0,0,.18);font-size:16px;line-height:1.45;font-weight:400;text-align:left;white-space:normal}.sharpe-help:hover .tooltip,.sharpe-help:focus .tooltip,.sharpe-help:focus-within .tooltip{display:block}
+.health{display:inline-flex;align-items:center;gap:9px;font-size:15px;color:#333;margin:-6px 0 4px}.dot{position:relative;width:10px;height:10px;border-radius:50%;background:#9ca3af;flex:none}.health.ok .dot{background:#16a34a}.health.warn .dot{background:#d97706}.health.err .dot{background:#dc2626}.health.ok .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:pulse 2.4s ease-out infinite}@keyframes pulse{0%{transform:scale(1);opacity:.45}70%,100%{transform:scale(2.6);opacity:0}}@media (prefers-reduced-motion:reduce){.health.ok .dot::after{animation:none}}#error{margin:6px 0 0;padding-left:20px;color:#b42318}#error:empty{display:none}td{font-variant-numeric:tabular-nums}#metrics,#backtest{table-layout:fixed}#metrics th:first-child{width:30%}#backtest th:first-child{width:24%}#metrics th{white-space:normal;vertical-align:bottom}.more{margin:12px 0;background:#fff;border:1px solid #ccc;padding:9px 16px;font:inherit;cursor:pointer}
+</style>
+<h1>Агенты · торговая песочница</h1>
+<div id="health" class="health" aria-live="polite"><span class="dot"></span><span id="status">Подключение…</span></div><ul id="error"></ul>
+<h2>Мои портфели · текущая оценка</h2>
+<p id="market-time"></p><p class="small note"><b>Агенты</b> — девять портфелей под управлением обученных нейросетей PPO, SAC и TD3. <b>Ориентиры</b> — не агенты, а простые правила без обучения, с которыми сравниваются агенты: «импульс топ-6», «равные доли», «купи и держи» и индекс IMOEX.</p><div id="portfolio-tabs" class="tabs"></div>
+<div id="portfolio-cards" class="cards"></div>
+<div class="box"><strong>Сравнение с индексом Мосбиржи (IMOEX)</strong><div id="imoex-comparison" class="cards"></div><p id="imoex-note" class="small"></p></div>
+<div class="box"><strong>Сравнение с «купи и держи»</strong><div id="bh-comparison" class="cards"></div><p id="bh-note" class="small"></p></div>
+<p class="small note">Общая прибыль учитывает расходы и доходы агента из журнала. Прибыль по отдельной акции считается от средней цены покупки без учёта расходов (комиссии и проскальзывания). Изменение портфеля за день также включает сегодняшние сделки и расходы.</p>
+<div class="scroll"><table id="holding-details"></table></div><p id="valuation-note" class="small"></p>
+<h2>Статистика по закрытиям торговых дней</h2><div class="scroll"><table id="metrics"></table></div>
+<h2>Результаты на истории · валидация и тест</h2><div class="scroll"><table id="backtest"></table></div><p class="small">Те же модели, что работают на сервере, на исторических данных; каждый год начинается со 100 000 ₽, тариф «Трейдер» (0,05% от сделки и 39 ₽ в месяц на счёт), проскальзывание 0,05%. <b>Валидация — 2023–2025:</b> по этим годам выбирались контрольные точки и температура, поэтому оценка оптимистична; показаны средняя годовая доходность, средний Sharpe сверх КС и худшая из годовых просадок. <b>Тест — 2026 (01.01–20.10):</b> в обучении и отборе не участвовал.</p>
+<h2>График стоимости портфелей</h2><div class="box"><div id="chart" style="overflow-x:auto"></div><div id="legend" class="legend"></div></div>
+<h2>Последние заявки</h2><p class="small">Результат продажи — чистая прибыль или убыток к средней цене покупки, с учётом расходов 0,1% на покупку и продажу.</p><div class="filters"><input id="ord-search" type="search" placeholder="Поиск: агент или акция"><select id="ord-role"></select><select id="ord-ticker"></select><select id="ord-dir"><option value="">Покупки и продажи</option><option value="BUY">Только покупки</option><option value="SELL">Только продажи</option></select></div><div class="scroll"><table id="orders"></table></div><button id="ord-more" class="more" type="button"></button>
+<script>
+const SNAP=null,SNAP_AT=null;const now=()=>SNAP_AT?Date.parse(SNAP_AT):Date.now();
+const names={sac_daily:'SAC · ежедневно',ppo_daily:'PPO · ежедневно',td3_daily:'TD3 · ежедневно',ppo_reference:'PPO · 21 сессия',sac_primary:'SAC · 21 сессия',td3_reference:'TD3 · 21 сессия',conc_sac:'SAC · топ-6, 16 моделей',conc_ppo:'PPO · топ-6, 16 моделей',conc_td3:'TD3 · топ-6, 16 моделей',rule_momentum:'Ориентир · правило «импульс топ-6» (виртуально)'};
+const states={running:'Работает',ready:'Готов к работе',waiting_main_session:'Ожидание основной торговой сессии',waiting_start_date:'Ожидание начала периода',outside_session:'Вне торговой сессии',market_closed:'Биржа закрыта',completed:'Период завершён',stopped:'Остановлен',ok:'Работает',error:'Ошибка',unavailable:'Состояние недоступно'};
+const colors=['#1558a6','#087340','#b42318','#9333ea','#c16200','#00838f','#7c3aed','#0f766e','#be185d','#a16207','#111111','#666666','#a3a3a3'];names.imoex='Ориентир · индекс Мосбиржи (IMOEX)';names.bh12='Ориентир · купи и держи, 12 акций с 28.10';names.bh31='Ориентир · купи и держи, 31 акция с 05.11';
+const OLD=['sac_primary','ppo_reference','td3_reference','ppo_daily','sac_daily','td3_daily','conc_sac','conc_ppo','conc_td3','rule_momentum','imoex','bh12','bh31'],col=r=>colors[OLD.indexOf(r)]||'#666',rank=r=>{const i=Object.keys(names).indexOf(r);return i<0?999:i},byRole=(a,b)=>rank(a)-rank(b)||String(a).localeCompare(String(b));
+let chartHidden={};try{chartHidden=JSON.parse(localStorage.getItem('chartHidden')||'{}')}catch(e){};let chartRows=[];let chartInitials={};let chartBaseDates={};
+const el=id=>document.getElementById(id), num=x=>x==null?'—':Number(x).toLocaleString('ru-RU',{maximumFractionDigits:2}), pct=x=>x==null?'—':num(x*100)+'%', num2=x=>x==null?'—':Number(x).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}),pct2=x=>x==null?'—':num2(x*100)+'%',date=x=>x?new Date(x).toLocaleString('ru-RU',{timeZone:'Europe/Moscow'})+' МСК':'—';
+function table(id,headers,rows){const t=el(id);t.replaceChildren();for(const [i,row] of [headers,...rows].entries()){const tr=document.createElement('tr');for(const value of row){const cell=document.createElement(i?'td':'th');cell.textContent=value;if(!i&&id==='metrics'&&value==='Sharpe сверх КС'){cell.classList.add('sharpe-help');cell.tabIndex=0;const help=document.createElement('span');help.className='tooltip';help.setAttribute('role','tooltip');help.textContent='Sharpe = средняя дневная доходность сверх КС / выборочное стандартное отклонение дневной доходности сверх КС × √252. Дневная доходность = ln(капитал на закрытии / капитал на предыдущем закрытии); КС учитывается за прошедшие календарные дни. Менее 60 наблюдений: показатель предварительный.';cell.append(help)}tr.append(cell)}t.append(tr)}if(!rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=headers.length;td.textContent='Пока нет данных';tr.append(td);t.append(tr)}}
+function chart(rows){
+ chartRows=rows;
+ const host=el('chart'),legend=el('legend');host.replaceChildren();legend.replaceChildren();
+ for(const [i,role] of Object.keys(names).entries()){
+  const label=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.checked=!chartHidden[role];box.setAttribute('aria-label','Показывать '+names[role]);box.onchange=()=>{chartHidden[role]=!box.checked;try{localStorage.setItem('chartHidden',JSON.stringify(chartHidden))}catch(e){}chart(chartRows)};label.style.color=col(role);label.style.cursor='pointer';label.append(box,document.createTextNode(' '+names[role]));legend.append(label);
+ }
+ const baseDate=role=>chartBaseDates[role]||(role.endsWith('_daily')?'2026-10-28':'2026-10-25');
+ let plotted=rows.filter(r=>names[r.role]&&r.date>=baseDate(r.role)&&r.equity!=null&&Number.isFinite(Number(r.equity))).map(r=>({...r,equity:Number(r.equity)}));
+ for(const role of Object.keys(names)){
+  if(!plotted.some(r=>r.role===role))continue;
+  const amount=(role==='imoex'||role.startsWith('bh'))?null:chartInitials[role];
+  if(Number.isFinite(amount)&&amount>0)plotted.push({role,date:baseDate(role),equity:amount,kind:'условная начальная точка до первых покупок'});
+ }
+ plotted=plotted.filter(r=>!chartHidden[r.role]);
+ if(!plotted.length){host.textContent='Выберите линии, для которых есть данные';return}
+ const dates=[...new Set(plotted.map(r=>r.date))].sort(),values=plotted.map(r=>r.equity),min=Math.min(...values),max=Math.max(...values),pad=Math.max((max-min)*.12,100),lo=min-pad,hi=max+pad;
+ const width=Math.max(980,150+dates.length*76),left=120,right=width-30,top=28,bottom=290,height=350,ns='http://www.w3.org/2000/svg';
+ const x=d=>left+(right-left)*dates.indexOf(d)/Math.max(1,dates.length-1),y=v=>bottom-(bottom-top)*(v-lo)/(hi-lo);
+ const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox',`0 0 ${width} ${height}`);svg.setAttribute('role','img');svg.setAttribute('aria-label','График стоимости портфелей по датам');svg.style.width=width+'px';svg.style.height=height+'px';svg.style.maxWidth='none';
+ const add=(tag,attrs,text)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(text!==undefined)n.textContent=text;svg.append(n);return n};
+ const money=v=>Number(v).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₽';
+ for(let i=0;i<=4;i++){
+  const value=lo+(hi-lo)*i/4,yy=y(value);add('line',{x1:left,y1:yy,x2:right,y2:yy,stroke:'#e0e0e0'});add('text',{x:left-10,y:yy+4,'text-anchor':'end',fill:'#444','font-size':12},money(value));
+ }
+ for(const d of dates){const xx=x(d);add('line',{x1:xx,y1:top,x2:xx,y2:bottom,stroke:'#f0f0f0'});add('text',{x:xx,y:bottom+20,'text-anchor':'middle',fill:'#333','font-size':12},d.slice(8,10)+'.'+d.slice(5,7)+'.'+d.slice(0,4));}
+ add('text',{x:left,y:15,fill:'#333','font-size':12},'Стоимость, ₽');add('text',{x:right,y:height-8,'text-anchor':'end',fill:'#333','font-size':12},'Дата, МСК');
+ let details=el('chart-details');if(!details){details=document.createElement('p');details.id='chart-details';details.className='small';details.setAttribute('aria-live','polite');host.after(details)}
+ details.textContent='Наведите на точку на графике, нажмите её или выберите клавишей Tab: появятся дата и стоимость.';
+ for(const [i,role] of Object.keys(names).entries()){
+  const series=plotted.filter(r=>r.role===role).sort((a,b)=>a.date.localeCompare(b.date)||((a.kind==='условная начальная точка до первых покупок')?-1:(b.kind==='условная начальная точка до первых покупок')?1:0));
+  if(!series.length)continue;
+  add('polyline',{points:series.map(r=>`${x(r.date)},${y(r.equity)}`).join(' '),fill:'none',stroke:col(role),'stroke-width':2.5,...(role==='imoex'?{'stroke-dasharray':'7 4'}:{})});
+  for(const r of series){
+   const kind=r.kind||'закрытие дня',message=`${names[role]} · ${r.date} · ${money(r.equity)} · ${kind}`;
+   add('circle',{cx:x(r.date),cy:y(r.equity),r:4,fill:col(role)});
+   const hit=add('circle',{cx:x(r.date),cy:y(r.equity),r:10,fill:'transparent',tabindex:0,role:'button','aria-label':message});
+   const title=document.createElementNS(ns,'title');title.textContent=message;hit.append(title);
+   for(const event of ['mouseenter','focus','click'])hit.addEventListener(event,()=>{
+    const sameDay=plotted.filter(item=>item.date===r.date).map(item=>`${names[item.role]}: ${money(item.equity)} (${item.kind||'закрытие дня'})`);
+    details.textContent=message+' | В этот день: '+sameDay.join('; ');
+   });
+  }
+ }
+ host.append(svg);
+}
+function redrawChart(data){
+ chartBaseDates={...(data.index_anchors||{})};
+ for(const [role,reset] of Object.entries(data.index_resets||{}))chartBaseDates[role]=reset.reset_at.slice(0,10);
+ const series=(data.imoex||{}).chart28||[],bh=(data.buyhold||{}).lines||[];
+ chartBaseDates.imoex='2026-10-28';chartBaseDates.bh12='2026-10-28';chartBaseDates.bh31='2026-11-05';
+ const mark=data.market.updated_at;
+ const day=mark?new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(mark)):null;
+ chart([...data.daily.map(r=>({...r,kind:'закрытие дня'})),...series.map((r,i)=>({...r,kind:i===0?'база индекса':r.date===day?'текущее значение индекса':'закрытие дня'})),...bh.map(r=>({...r,kind:'закрытие дня (виртуально)'})),...(mark?Object.entries((data.buyhold||{}).current||{}).map(([role,equity])=>({role,date:day,equity,kind:'текущая оценка на '+date(mark)+' (виртуально)'})):[]),...(mark?data.portfolios.filter(p=>p.equity!=null&&!p.role.startsWith('bh')).map(p=>({role:p.role,date:day,equity:p.equity,kind:'текущая оценка на '+date(mark)})):[])]);
+}
+async function refresh(){try{const response=SNAP?null:await fetch('/api/snapshot',{cache:'no-store'}),data=SNAP||await response.json();if(response&&!response.ok)throw Error(data.error);const s=data.status;health(data);table('metrics',['Агент / ориентир','Дата','Сессий','Капитал, ₽','Доходность','Sharpe сверх КС','Макс. просадка'],(s.comparison||[]).slice().sort((a,b)=>byRole(a.strategy,b.strategy)).map(r=>[names[r.strategy]||r.strategy,r.asof,r.sessions,num2(r.equity),pct2(r.total_return),num2(r.excess_sharpe),pct2(r.max_drawdown)]));for(const row of el('metrics').querySelectorAll('tr'))if(row.firstChild.tagName==='TD'&&row.firstChild.textContent.startsWith('Ориентир'))row.style.color='#555';lastData=data;renderTrades();renderPortfolios(data);const mark=data.market.updated_at;chartInitials=Object.fromEntries(data.portfolios.filter(p=>p.initial_capital!=null).map(p=>[p.role,Number(p.initial_capital)]));const moscowDay=mark?new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(mark)):null;redrawChart(data)}catch(e){setHealth('err','Нет связи с сервером',['Страница не получила данные: '+e.message])}}
+function setHealth(state,label,problems){const h=el('health');h.className='health '+state;el('status').textContent=label;const list=el('error');list.replaceChildren();for(const text of problems){const li=document.createElement('li');li.textContent=text;list.append(li)}}
+function health(data){const s=data.status||{},m=data.market||{},errors=[],warnings=[];
+ if(s.status==='error'||s.error)errors.push('Торговый движок: '+(s.error||'ошибка'));
+ if(s.status==='unavailable')errors.push('Состояние торгового движка недоступно');
+ if(s.updated_at&&now()-Date.parse(s.updated_at)>180000&&!['completed','stopped'].includes(s.status))errors.push('Торговый движок не обновлялся с '+date(s.updated_at));
+ if(m.error)warnings.push('Котировки: '+m.error);
+ else if(s.status==='running'&&m.updated_at&&now()-Date.parse(m.updated_at)>300000)warnings.push('Котировки не обновлялись с '+date(m.updated_at));
+ if(data.imoex&&data.imoex.warning)warnings.push('Индекс IMOEX: '+data.imoex.warning);
+ if(data.buyhold&&data.buyhold.warning)warnings.push('«Купи и держи»: '+data.buyhold.warning);
+ const tip='Обновление агента: '+date(s.updated_at)+(s.status?' · '+(states[s.status]||s.status):'');el('health').title=tip;
+ if(errors.length)setHealth('err','Есть ошибки',[...errors,...warnings]);else if(warnings.length)setHealth('warn','Сервер работает, есть предупреждения',warnings);else setHealth('ok','Сервер работает',[])}
+
+const BACKTEST=[{"role":"sac_daily","val":[0.4327,1.053,0.2039],"test":[0.1555,0.134,0.2683]},{"role":"ppo_daily","val":[0.2947,0.702,0.1873],"test":[-0.0023,-0.795,0.2607]},{"role":"td3_daily","val":[0.4442,1.046,0.1606],"test":[0.1743,0.232,0.2404]},{"role":"ppo_reference","val":[0.2778,0.538,0.2369],"test":[0.0146,-0.672,0.2343]},{"role":"sac_primary","val":[0.3585,0.768,0.1997],"test":[0.1738,0.199,0.2425]},{"role":"td3_reference","val":[0.4163,0.873,0.1832],"test":[0.1492,0.107,0.236]},{"role":"equal12","val":[0.2773,0.501,0.2505],"test":[0.0073,-0.731,0.2384]},{"role":"conc_sac","val":[0.3719,0.767,0.1811],"test":[0.043,-0.34,0.3472]},{"role":"conc_ppo","val":[0.3588,0.764,0.2218],"test":[0.0356,-0.393,0.3486]},{"role":"conc_td3","val":[0.3691,0.828,0.2185],"test":[-0.0131,-0.625,0.3346]},{"role":"equal31","val":[0.2259,0.529,0.1709],"test":[-0.0115,-0.93,0.2225]}];
+const btNames={equal12:'Ориентир · равные доли, 12 акций',equal31:'Ориентир · равные доли, 31 акция'};
+function renderBacktest(){table('backtest',['Агент / ориентир','Валидация 2023–2025: доходность в год','Валидация: Sharpe','Валидация: худшая просадка','Тест 2026: доходность','Тест 2026: Sharpe','Тест 2026: макс. просадка'],BACKTEST.map(r=>[btNames[r.role]||names[r.role]||r.role,pct2(r.val[0]),num2(r.val[1]),pct2(r.val[2]),pct2(r.test[0]),num2(r.test[1]),pct2(r.test[2])]));for(const row of el('backtest').querySelectorAll('tr'))if(row.firstChild.tagName==='TD'&&row.firstChild.textContent.startsWith('Ориентир'))row.style.color='#555'}
+let selectedRole='sac_daily', lastData=null;
+function options(id,all,values,label){const s=el(id),cur=s.value;s.replaceChildren();for(const [v,t] of [['',all],...values.map(v=>[v,label(v)])]){const o=document.createElement('option');o.value=v;o.textContent=t;s.append(o)}s.value=values.includes(cur)?cur:''}
+const uniq=a=>[...new Set(a)].sort((x,y)=>String(x).localeCompare(String(y)));
+function renderTrades(){const data=lastData;if(!data)return;
+ 
+ options('ord-role','Все агенты',uniq(data.orders.map(r=>r.role)).sort(byRole),r=>names[r]||r);options('ord-ticker','Все акции',uniq(data.orders.map(r=>r.ticker)),t=>t);
+ const q=el('ord-search').value.trim().toLowerCase(),orl=el('ord-role').value,ot=el('ord-ticker').value,od=el('ord-dir').value;
+ const rows=data.orders.filter(r=>(!orl||r.role===orl)&&(!ot||r.ticker===ot)&&(!od||r.direction===od)&&(!q||(names[r.role]||r.role).toLowerCase().includes(q)||r.role.toLowerCase().includes(q)||r.ticker.toLowerCase().includes(q)));
+ const money=x=>x==null?'—':Number(x).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₽';
+ const ost={EXECUTION_REPORT_STATUS_FILL:'Исполнена',EXECUTION_REPORT_STATUS_PARTIALLYFILL:'Частично',EXECUTION_REPORT_STATUS_REJECTED:'Отклонена',EXECUTION_REPORT_STATUS_CANCELLED:'Отменена',EXECUTION_REPORT_STATUS_NEW:'Новая'};const result=r=>r.direction!=='SELL'||!r.filled?'':r.profit==null?'нет цены покупки':(r.profit>=0?'+':'−')+money(Math.abs(r.profit))+' / '+(r.profit_pct>=0?'+':'')+num(r.profit_pct*100)+'%';
+ const total=rows.length;if(!showAllOrders)rows.splice(15);table('orders',['Время, МСК','Агент','Инструмент','Направление','Лотов','Исполнено, шт.','Сумма сделки','Результат продажи','Статус'],rows.map(r=>[new Date(r.created).toLocaleString('ru-RU',{timeZone:'Europe/Moscow',day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}),names[r.role]||r.role,r.ticker,r.direction==='BUY'?'Покупка':r.direction==='SELL'?'Продажа':r.direction,r.lots,r.filled*r.lot,r.filled?money(r.amount??r.gross):'—',result(r)||'—',ost[r.status]||String(r.status).replace('EXECUTION_REPORT_STATUS_','')]));
+ for(const row of el('orders').querySelectorAll('tr')){const c=row.children[7];if(c&&c.tagName==='TD')c.className=c.textContent.startsWith('+')?'positive':c.textContent.startsWith('−')?'negative':''}
+ const more=el('ord-more');more.hidden=total<=15;more.textContent=showAllOrders?'Свернуть до последних 15':'Показать все заявки ('+total+')'}
+let showAllOrders=false;el('ord-more').onclick=()=>{showAllOrders=!showAllOrders;renderTrades()};
+for(const id of ['ord-role','ord-ticker','ord-dir'])el(id).onchange=renderTrades;el('ord-search').oninput=renderTrades;
+const signed=x=>x==null?'—':(x>0?'+':'')+num(x), signedPct=x=>x==null?'—':signed(x*100)+'%';
+function renderPortfolios(data){
+ lastData=data;const list=(data.portfolios||[]).slice().sort((a,b)=>byRole(a.role,b.role));const tabs=el('portfolio-tabs');tabs.replaceChildren();
+ if(!list.length){el('portfolio-cards').textContent='Счета ещё не подготовлены';return}
+ if(!list.some(p=>p.role===selectedRole))selectedRole=list[0].role;
+ for(const p of list){const button=document.createElement('button');button.textContent=names[p.role]||p.role;button.className=p.role===selectedRole?'active':'';if(p.virtual||!names[p.role]||p.role==='rule_momentum')button.style.borderStyle='dashed';button.onclick=()=>{selectedRole=p.role;renderPortfolios(lastData);redrawChart(lastData)};tabs.append(button)}
+ const p=list.find(p=>p.role===selectedRole), cards=el('portfolio-cards');cards.replaceChildren();
+ const fields=[['Стоимость портфеля',num(p.equity)+' ₽'],['Прибыль с начала',signed(p.total_profit)+' ₽ / '+signedPct(p.total_return),p.total_profit],['Изменение за день',signed(p.day_profit)+' ₽ / '+signedPct(p.day_return),p.day_profit],['Свободные деньги',num(p.cash)+' ₽'],['Состав портфеля',p.instruments+' инструментов / '+num(p.shares)+' акций'],['Накопленные расходы модели',num(p.fees)+' ₽'],['Нереализованная прибыль',signed(p.unrealized_profit)+' ₽',p.unrealized_profit],['Прибыль закрытых позиций',p.realized_profit==null?'—':signed(p.realized_profit)+' ₽',p.realized_profit],['Дивиденды к получению',num(p.receivable)+' ₽']];if(p.dividends_received!=null)fields.push(['Полученные дивиденды',signed(p.dividends_received)+' ₽',p.dividends_received]);
+ for(const [label,value,change] of fields){const box=document.createElement('div');box.className='card';const caption=document.createElement('span');caption.textContent=label;const strong=document.createElement('strong');strong.textContent=value;if(change!=null)strong.className=change>0?'positive':change<0?'negative':'';box.append(caption,strong);cards.append(box)}
+ const withDiv=p.positions.some(r=>r.dividends!=null);table('holding-details',['Акция','Количество, шт.','Средняя покупка, ₽','Цена, ₽','Стоимость, ₽','Доля','Прибыль, ₽ / %','Цена за день, ₽ / %','Время последней сделки',...(withDiv?['Дивиденды, ₽']:[])],p.positions.map(r=>[r.ticker,num(r.quantity),num(r.average_price),num(r.price),num(r.value),pct(r.weight),signed(r.profit)+' / '+signedPct(r.profit_pct),signed(r.day_price_change)+' / '+signedPct(r.day_price_pct),date(r.last_trade_time),...(withDiv?[num(r.dividends)]:[])]));
+ for(const row of el('holding-details').querySelectorAll('tr'))for(const index of [6,7]){const cell=row.children[index];if(cell&&cell.tagName==='TD')cell.className=cell.textContent.startsWith('+')?'positive':cell.textContent.startsWith('-')?'negative':''}
+ const b=data.imoex, benchmark=el('imoex-comparison');benchmark.replaceChildren();
+ const item=b&&b.by_role&&b.by_role[p.role];
+ if(item){const measures=[['Индекс IMOEX',signedPct(item.index_return),item.index_return],['Та же сумма в индексе',num(item.index_equity)+' ₽']];if(item.difference!=null)measures.push(['Разница стратегии с индексом',signedPct(item.difference),item.difference]);
+ for(const [label,value,change] of measures){const box=document.createElement('div');box.className='card';const caption=document.createElement('span');caption.textContent=label;const strong=document.createElement('strong');strong.textContent=value;if(change!=null)strong.className=change>0?'positive':change<0?'negative':'';box.append(caption,strong);benchmark.append(box)}
+ el('imoex-note').textContent='База индекса: '+item.base_label+' ('+num(item.base_value)+' п.). Значение: '+num(item.current)+' п., время биржи '+item.asof+' МСК. Данные MOEX ISS могут поступать с задержкой; дивиденды, расходы и торговля индексом не учтены.'+(b.warning?' '+b.warning:'');
+ }else{el('imoex-note').textContent=(b&&b.unavailable_by_role&&b.unavailable_by_role[p.role])||(b&&b.warning)||'Сравнение появится, когда будут доступны данные индекса и начальная дата портфеля.'}
+ {const h=data.buyhold,host=el('bh-comparison');host.replaceChildren();const it=h&&h.by_role&&h.by_role[p.role];
+ if(it){const ms=[['Купи и держи',signedPct(it.bh_return),it.bh_return],['Та же сумма в «купи и держи»',num(it.bh_equity)+' ₽']];if(it.difference!=null)ms.push(['Разница стратегии с «купи и держи»',signedPct(it.difference),it.difference]);
+ for(const [label,value,change] of ms){const box=document.createElement('div');box.className='card';const c=document.createElement('span');c.textContent=label;const s=document.createElement('strong');s.textContent=value;if(change!=null)s.className=change>0?'positive':change<0?'negative':'';box.append(c,s);host.append(box)}
+ el('bh-note').textContent='Виртуальный портфель без заявок брокеру: '+it.stocks+' акций '+(p.role.startsWith('conc_')||p.role==='rule_momentum'?'из 31':'из 12')+' поровну целыми лотами по закрытию '+it.base_date+', дальше без сделок; расходы 0,1% на покупку, дивиденды учтены. '+(it.at_quotes?'Оценка по тем же текущим котировкам, что и у агента.':'Оценка по закрытию '+it.current_date+'.');
+ }else{el('bh-note').textContent=(h&&h.unavailable_by_role&&h.unavailable_by_role[p.role])||(h&&h.warning)||'Сравнение появится после первого закрытия дня.'}
+ if(p.role.startsWith('bh')){el('bh-comparison').replaceChildren();el('imoex-comparison').replaceChildren();el('imoex-note').textContent='Сравнение этого ориентира с индексом — на графике ниже.';el('bh-note').textContent='Виртуальный портфель без заявок брокеру: 100 000 ₽ поровну в '+p.stocks+' акций целыми лотами по закрытию '+p.base_date+', дальше без сделок. Расходы 0,1% на покупку; дивиденды зачисляются деньгами в день отсечки и остаются в деньгах. Цены — текущие котировки, изменение за день — к закрытию '+p.day_base_date+'.'+((p.skipped||[]).length?' Не куплены — один лот дороже равной доли: '+p.skipped.join(', ')+'; эти деньги так и лежат свободными.':'')}
+ if(p.role==='rule_momentum')el('bh-note').textContent+=' «Импульс топ-6» — ориентир, а не агент: правило без обучения и без заявок брокеру. Раз в 21 сессию 6 акций с наибольшим ростом за 12 месяцев без последнего, поровну, сделки по открытию следующего дня с расходами 0,1%, остаток в LQDT.';}
+ const m=data.market,old=m.updated_at&&now()-Date.parse(m.updated_at)>300000;
+ el('market-time').textContent='Котировки на '+date(m.updated_at)+'.';
+ el('valuation-note').textContent=(p.missing_prices.length?'Нет цен: '+p.missing_prices.join(', ')+'. Полная стоимость не рассчитана. ':'')+'База изменения за день: '+(p.day_base_date||'начальный капитал')+'. Расходы закрытых позиций включены в общую прибыль, но не вычтены из показанной прибыли отдельных позиций.';
+}
+renderBacktest();refresh();if(!SNAP)setInterval(refresh,15000);
+</script></html>

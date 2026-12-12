@@ -1,0 +1,9 @@
+[Unit]
+Description=Socket of the read-only VKR dashboard (starts the page on the first request)
+
+[Socket]
+ListenStream=127.0.0.1:8080
+NoDelay=true
+
+[Install]
+WantedBy=sockets.target

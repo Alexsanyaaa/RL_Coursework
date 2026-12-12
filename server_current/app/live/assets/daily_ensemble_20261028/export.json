@@ -1,0 +1,396 @@
+{
+  "models": {
+    "ppo": [
+      {
+        "seed": 0,
+        "file": "ppo_seed0.npz",
+        "sha256": "e8a89a725e37157c34ce6aa0e7a7171e374ba648697fdaf7c2ed9bcdbb481198",
+        "layers": [
+          {
+            "op": "linear",
+            "weight": "w0",
+            "bias": "b0"
+          },
+          {
+            "op": "tanh"
+          },
+          {
+            "op": "linear",
+            "weight": "w2",
+            "bias": "b2"
+          },
+          {
+            "op": "tanh"
+          },
+          {
+            "op": "linear",
+            "weight": "w4",
+            "bias": "b4"
+          },
+          {
+            "op": "clip"
+          }
+        ],
+        "max_abs_error": 5.960464477539063e-08
+      },
+      {
+        "seed": 1,
+        "file": "ppo_seed1.npz",
+        "sha256": "b3086ceab64e5f91603683456cfeb53e4e3acbbbdd46b9b8d7eac547ba214ce8",
+        "layers": [
+          {
+            "op": "linear",
+            "weight": "w0",
+            "bias": "b0"
+          },
+          {
+            "op": "tanh"
+          },
+          {
+            "op": "linear",
+            "weight": "w2",
+            "bias": "b2"
+          },
+          {
+            "op": "tanh"
+          },
+          {
+            "op": "linear",
+            "weight": "w4",
+            "bias": "b4"
+          },
+          {
+            "op": "clip"
+          }
+        ],
+        "max_abs_error": 5.960464477539063e-08
+      },
+      {
+        "seed": 2,
+        "file": "ppo_seed2.npz",
+        "sha256": "47234a2c98d206f4fc47f68361bc1273091d764413f57b8eaeefc19665ac0ff7",
+        "layers": [
+          {
+            "op": "linear",
+            "weight": "w0",
+            "bias": "b0"
+          },
+          {
+            "op": "tanh"
+          },
+          {
+            "op": "linear",
+            "weight": "w2",
+            "bias": "b2"
+          },
+          {
+            "op": "tanh"
+          },
+          {
+            "op": "linear",
+            "weight": "w4",
+            "bias": "b4"
+          },
+          {
+            "op": "clip"
+          }
+        ],
+        "max_abs_error": 5.960464477539063e-08
+      },
+      {
+        "seed": 3,
+        "file": "ppo_seed3.npz",
+        "sha256": "8906ede3ab6083b55954a1c0b84e68618eed6c5c602da8ecf3d0fc6e935cb914",
+        "layers": [
+          {
+            "op": "linear",
+            "weight": "w0",
+            "bias": "b0"
+          },
+          {
+            "op": "tanh"
+          },
+          {
+            "op": "linear",
+            "weight": "w2",
+            "bias": "b2"
+          },
+          {
+            "op": "tanh"
+          },
+          {
+            "op": "linear",
+            "weight": "w4",
+            "bias": "b4"
+          },
+          {
+            "op": "clip"
+          }
+        ],
+        "max_abs_error": 5.960464477539063e-08
+      }
+    ],
+    "sac": [
+      {
+        "seed": 0,
+        "file": "sac_seed0.npz",
+        "sha256": "9b428b7017270069fb5a82ff3f561bd79d3f0b28c9bd1138bb5d73e4fce8a540",
+        "layers": [
+          {
+            "op": "linear",
+            "weight": "w0",
+            "bias": "b0"
+          },
+          {
+            "op": "relu"
+          },
+          {
+            "op": "linear",
+            "weight": "w2",
+            "bias": "b2"
+          },
+          {
+            "op": "relu"
+          },
+          {
+            "op": "linear",
+            "weight": "w4",
+            "bias": "b4"
+          },
+          {
+            "op": "tanh"
+          }
+        ],
+        "max_abs_error": 1.0281801223754883e-06
+      },
+      {
+        "seed": 1,
+        "file": "sac_seed1.npz",
+        "sha256": "1c685fdbf42cf2ce01552b60d85f821a3104ce20c721d89e1f7b9f188a503d1d",
+        "layers": [
+          {
+            "op": "linear",
+            "weight": "w0",
+            "bias": "b0"
+          },
+          {
+            "op": "relu"
+          },
+          {
+            "op": "linear",
+            "weight": "w2",
+            "bias": "b2"
+          },
+          {
+            "op": "relu"
+          },
+          {
+            "op": "linear",
+            "weight": "w4",
+            "bias": "b4"
+          },
+          {
+            "op": "tanh"
+          }
+        ],
+        "max_abs_error": 9.685754776000977e-07
+      },
+      {
+        "seed": 2,
+        "file": "sac_seed2.npz",
+        "sha256": "c4082db625de592d9589547a1198eff22386d97024ae18de8811d6d8ca29cce7",
+        "layers": [
+          {
+            "op": "linear",
+            "weight": "w0",
+            "bias": "b0"
+          },
+          {
+            "op": "relu"
+          },
+          {
+            "op": "linear",
+            "weight": "w2",
+            "bias": "b2"
+          },
+          {
+            "op": "relu"
+          },
+          {
+            "op": "linear",
+            "weight": "w4",
+            "bias": "b4"
+          },
+          {
+            "op": "tanh"
+          }
+        ],
+        "max_abs_error": 9.611248970031738e-07
+      },
+      {
+        "seed": 3,
+        "file": "sac_seed3.npz",
+        "sha256": "5e87cb4f1f0ac5e79c3f523d0b092734b539f733821223ecf177cfedd255eaef",
+        "layers": [
+          {
+            "op": "linear",
+            "weight": "w0",
+            "bias": "b0"
+          },
+          {
+            "op": "relu"
+          },
+          {
+            "op": "linear",
+            "weight": "w2",
+            "bias": "b2"
+          },
+          {
+            "op": "relu"
+          },
+          {
+            "op": "linear",
+            "weight": "w4",
+            "bias": "b4"
+          },
+          {
+            "op": "tanh"
+          }
+        ],
+        "max_abs_error": 8.940696716308594e-07
+      }
+    ],
+    "td3": [
+      {
+        "seed": 0,
+        "file": "td3_seed0.npz",
+        "sha256": "7a84b08a7be31f9cb22de599b6e72f3082913be94f77fb8e9e870ff78e4174cf",
+        "layers": [
+          {
+            "op": "linear",
+            "weight": "w0",
+            "bias": "b0"
+          },
+          {
+            "op": "relu"
+          },
+          {
+            "op": "linear",
+            "weight": "w2",
+            "bias": "b2"
+          },
+          {
+            "op": "relu"
+          },
+          {
+            "op": "linear",
+            "weight": "w4",
+            "bias": "b4"
+          },
+          {
+            "op": "tanh"
+          }
+        ],
+        "max_abs_error": 1.944601535797119e-06
+      },
+      {
+        "seed": 1,
+        "file": "td3_seed1.npz",
+        "sha256": "0f458f6c6577d2ca3c619444c9db4f1d91fbc7d26533c644b9c24d28c5885a8f",
+        "layers": [
+          {
+            "op": "linear",
+            "weight": "w0",
+            "bias": "b0"
+          },
+          {
+            "op": "relu"
+          },
+          {
+            "op": "linear",
+            "weight": "w2",
+            "bias": "b2"
+          },
+          {
+            "op": "relu"
+          },
+          {
+            "op": "linear",
+            "weight": "w4",
+            "bias": "b4"
+          },
+          {
+            "op": "tanh"
+          }
+        ],
+        "max_abs_error": 1.6167759895324707e-06
+      },
+      {
+        "seed": 2,
+        "file": "td3_seed2.npz",
+        "sha256": "d40a867bfa9b94d5bbf35153c5879bc9d28aa456e7850c41cfd6bc098c5ffdfd",
+        "layers": [
+          {
+            "op": "linear",
+            "weight": "w0",
+            "bias": "b0"
+          },
+          {
+            "op": "relu"
+          },
+          {
+            "op": "linear",
+            "weight": "w2",
+            "bias": "b2"
+          },
+          {
+            "op": "relu"
+          },
+          {
+            "op": "linear",
+            "weight": "w4",
+            "bias": "b4"
+          },
+          {
+            "op": "tanh"
+          }
+        ],
+        "max_abs_error": 1.5497207641601562e-06
+      },
+      {
+        "seed": 3,
+        "file": "td3_seed3.npz",
+        "sha256": "7afe8c92e624be3706e584bb314f61b1446415a9f5903fe327b237a358418dbd",
+        "layers": [
+          {
+            "op": "linear",
+            "weight": "w0",
+            "bias": "b0"
+          },
+          {
+            "op": "relu"
+          },
+          {
+            "op": "linear",
+            "weight": "w2",
+            "bias": "b2"
+          },
+          {
+            "op": "relu"
+          },
+          {
+            "op": "linear",
+            "weight": "w4",
+            "bias": "b4"
+          },
+          {
+            "op": "tanh"
+          }
+        ],
+        "max_abs_error": 1.646578311920166e-06
+      }
+    ]
+  },
+  "samples": 256,
+  "server_contacted": false
+}
