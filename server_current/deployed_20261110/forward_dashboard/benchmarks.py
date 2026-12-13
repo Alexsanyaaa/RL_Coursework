@@ -1,6 +1,6 @@
 """Virtual comparisons on daily closes, no broker orders (read-only).
 
-- buy_hold_for: per agent, equal-value whole-lot purchase of the agent's universe at the close of its start
+- buy_hold_for: per agent, equal-value fractional purchase of the agent's universe at the close of its start
   day, then held; 0.05% commission + 0.05% slippage on the purchase; cash dividends added on ex-date.
 - momentum: rule-based top-6 by 12-1 month momentum (close 21 sessions ago / close 252 sessions ago) among
   the eligible 31 stocks, equal weights, 40% issuer cap, every 21 sessions, trade at the next open with the
@@ -46,7 +46,14 @@ def buy_hold_for(p, start, conc, capital=100000.):
     i0 = dates.index(start); n = len(p['tickers']) - 1
     cols = range(n) if conc else range(LEGACY)
     ids = [j for j in cols if p['eligible'][i0, j]]
-    units, cash = _buy(p, i0, ids, capital, p['closes'][i0]); series = []; received = {}
+    if not ids: return None
+    prices = p['closes'][i0, ids]
+    if not np.all(np.isfinite(prices) & (prices > 0)): return None
+    # Only the passive virtual benchmark allows fractional shares.
+    units = np.zeros(len(p['tickers']))
+    units[ids] = (capital / (1 + COST) / len(ids)) / prices
+    cash = 0.
+    series = []; received = {}
     for i in range(i0, len(dates)):
         if i > i0:
             for j, a in p['dividends'].get(i, []):

@@ -105,6 +105,25 @@ def merged(folders, market_file=None):
     return result
 
 
+def with_virtual(result):
+    path=Path('/run/vkr-dashboard-paper/portfolios.json')
+    try:
+        extra=json.loads(path.read_text())
+        roles={'paper64_'+a for a in ('sac','ppo','td3')}
+        if {p['role'] for p in extra['portfolios']}!=roles or {p['strategy'] for p in extra['comparison']}!=roles:
+            raise ValueError('Missing model')
+        json.dumps(extra,allow_nan=False)
+        days=extra['daily']
+        if not days or any(x['role'] not in roles for x in days):
+            raise ValueError('Invalid days')
+        result['portfolios'].extend(extra['portfolios'])
+        result['daily'].extend(days)
+        result['status']['comparison']=(result['status'].get('comparison') or [])+extra['comparison']
+    except (OSError,ValueError,TypeError,KeyError):
+        result['paper_warning']='Расчёт портфелей из 64 сетей недоступен'
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--state', type=Path, required=True)
@@ -124,7 +143,7 @@ def main():
                 payload, mime, code = page, 'text/html; charset=utf-8', 200
             elif self.path == '/api/snapshot':
                 try:
-                    payload = json.dumps((lambda r: benchmarks.add(r, args.prices, r.pop('_quotes', {})) if args.prices else (r.pop('_quotes', None), r)[1])(merged([args.state, *args.extra_state],args.market)), ensure_ascii=False, allow_nan=False).encode('utf-8')
+                    payload = json.dumps(with_virtual((lambda r: benchmarks.add(r, args.prices, r.pop('_quotes', {})) if args.prices else (r.pop('_quotes', None), r)[1])(merged([args.state, *args.extra_state],args.market))), ensure_ascii=False, allow_nan=False).encode('utf-8')
                     code = 200
                 except (OSError, sqlite3.Error, ValueError):
                     payload = json.dumps({'error': 'Не удалось прочитать журнал; повтор через 15 секунд'}, ensure_ascii=False).encode('utf-8')
