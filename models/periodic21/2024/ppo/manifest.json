@@ -1,0 +1,312 @@
+{
+  "algorithm": "ppo",
+  "forecast_year": 2024,
+  "temperature": 4,
+  "operator": "mean",
+  "interval": 21,
+  "deadband": 0.2,
+  "actors": [
+    {
+      "seed": 0,
+      "step": 1024,
+      "sb3_file": "seed0_rank0.zip",
+      "source": "results_robust_stock_development_v2\\2024\\ppo\\seed0\\model_1024.zip",
+      "file": "seed0_rank0.npz",
+      "layers": [
+        {
+          "op": "linear",
+          "weight": "w0",
+          "bias": "b0"
+        },
+        {
+          "op": "tanh"
+        },
+        {
+          "op": "linear",
+          "weight": "w2",
+          "bias": "b2"
+        },
+        {
+          "op": "tanh"
+        },
+        {
+          "op": "linear",
+          "weight": "w4",
+          "bias": "b4"
+        },
+        {
+          "op": "clip"
+        }
+      ],
+      "max_action_error": 2.60770320892334e-08
+    },
+    {
+      "seed": 0,
+      "step": 2048,
+      "sb3_file": "seed0_rank1.zip",
+      "source": "results_robust_stock_development_v2\\2024\\ppo\\seed0\\model_2048.zip",
+      "file": "seed0_rank1.npz",
+      "layers": [
+        {
+          "op": "linear",
+          "weight": "w0",
+          "bias": "b0"
+        },
+        {
+          "op": "tanh"
+        },
+        {
+          "op": "linear",
+          "weight": "w2",
+          "bias": "b2"
+        },
+        {
+          "op": "tanh"
+        },
+        {
+          "op": "linear",
+          "weight": "w4",
+          "bias": "b4"
+        },
+        {
+          "op": "clip"
+        }
+      ],
+      "max_action_error": 3.725290298461914e-08
+    },
+    {
+      "seed": 1,
+      "step": 1024,
+      "sb3_file": "seed1_rank0.zip",
+      "source": "results_robust_stock_development_v2\\2024\\ppo\\seed1\\model_1024.zip",
+      "file": "seed1_rank0.npz",
+      "layers": [
+        {
+          "op": "linear",
+          "weight": "w0",
+          "bias": "b0"
+        },
+        {
+          "op": "tanh"
+        },
+        {
+          "op": "linear",
+          "weight": "w2",
+          "bias": "b2"
+        },
+        {
+          "op": "tanh"
+        },
+        {
+          "op": "linear",
+          "weight": "w4",
+          "bias": "b4"
+        },
+        {
+          "op": "clip"
+        }
+      ],
+      "max_action_error": 3.166496753692627e-08
+    },
+    {
+      "seed": 1,
+      "step": 1536,
+      "sb3_file": "seed1_rank1.zip",
+      "source": "results_robust_stock_development_v2\\2024\\ppo\\seed1\\model_1536.zip",
+      "file": "seed1_rank1.npz",
+      "layers": [
+        {
+          "op": "linear",
+          "weight": "w0",
+          "bias": "b0"
+        },
+        {
+          "op": "tanh"
+        },
+        {
+          "op": "linear",
+          "weight": "w2",
+          "bias": "b2"
+        },
+        {
+          "op": "tanh"
+        },
+        {
+          "op": "linear",
+          "weight": "w4",
+          "bias": "b4"
+        },
+        {
+          "op": "clip"
+        }
+      ],
+      "max_action_error": 2.8870999813079834e-08
+    },
+    {
+      "seed": 2,
+      "step": 1536,
+      "sb3_file": "seed2_rank0.zip",
+      "source": "results_robust_stock_seed_confirmation\\2024\\ppo\\seed2\\model_1536.zip",
+      "file": "seed2_rank0.npz",
+      "layers": [
+        {
+          "op": "linear",
+          "weight": "w0",
+          "bias": "b0"
+        },
+        {
+          "op": "tanh"
+        },
+        {
+          "op": "linear",
+          "weight": "w2",
+          "bias": "b2"
+        },
+        {
+          "op": "tanh"
+        },
+        {
+          "op": "linear",
+          "weight": "w4",
+          "bias": "b4"
+        },
+        {
+          "op": "clip"
+        }
+      ],
+      "max_action_error": 2.6891939342021942e-08
+    },
+    {
+      "seed": 2,
+      "step": 2048,
+      "sb3_file": "seed2_rank1.zip",
+      "source": "results_robust_stock_seed_confirmation\\2024\\ppo\\seed2\\model_2048.zip",
+      "file": "seed2_rank1.npz",
+      "layers": [
+        {
+          "op": "linear",
+          "weight": "w0",
+          "bias": "b0"
+        },
+        {
+          "op": "tanh"
+        },
+        {
+          "op": "linear",
+          "weight": "w2",
+          "bias": "b2"
+        },
+        {
+          "op": "tanh"
+        },
+        {
+          "op": "linear",
+          "weight": "w4",
+          "bias": "b4"
+        },
+        {
+          "op": "clip"
+        }
+      ],
+      "max_action_error": 3.725290298461914e-08
+    },
+    {
+      "seed": 3,
+      "step": 512,
+      "sb3_file": "seed3_rank0.zip",
+      "source": "results_robust_stock_seed_confirmation\\2024\\ppo\\seed3\\model_512.zip",
+      "file": "seed3_rank0.npz",
+      "layers": [
+        {
+          "op": "linear",
+          "weight": "w0",
+          "bias": "b0"
+        },
+        {
+          "op": "tanh"
+        },
+        {
+          "op": "linear",
+          "weight": "w2",
+          "bias": "b2"
+        },
+        {
+          "op": "tanh"
+        },
+        {
+          "op": "linear",
+          "weight": "w4",
+          "bias": "b4"
+        },
+        {
+          "op": "clip"
+        }
+      ],
+      "max_action_error": 1.5366822481155396e-08
+    },
+    {
+      "seed": 3,
+      "step": 1024,
+      "sb3_file": "seed3_rank1.zip",
+      "source": "results_robust_stock_seed_confirmation\\2024\\ppo\\seed3\\model_1024.zip",
+      "file": "seed3_rank1.npz",
+      "layers": [
+        {
+          "op": "linear",
+          "weight": "w0",
+          "bias": "b0"
+        },
+        {
+          "op": "tanh"
+        },
+        {
+          "op": "linear",
+          "weight": "w2",
+          "bias": "b2"
+        },
+        {
+          "op": "tanh"
+        },
+        {
+          "op": "linear",
+          "weight": "w4",
+          "bias": "b4"
+        },
+        {
+          "op": "clip"
+        }
+      ],
+      "max_action_error": 3.3527612686157227e-08
+    }
+  ],
+  "files": {
+    "seed0_initial.zip": "08f6602ead7f39a938f603aa126c8798c98e9e676231b198143eef76b8b74293",
+    "seed0_rank0.zip": "bd5ae3fda65a131913c3335e3b84d84c30948943dc72726a934cf8fd5ebfc435",
+    "seed0_rank0.npz": "087a69e926aa3bfc600ac3d02e2fa96da4dc7f2186deb990ad17d54484817e15",
+    "seed0_rank1.zip": "aa90f735a9bf0ccb6e16fe65707ff89d226de4e44810f7bd2ae297ba2870cfbc",
+    "seed0_rank1.npz": "3cc64a9e266ed77c25630fdc1725d38d51fbc40d167586be988c633e6764fd2f",
+    "seed1_initial.zip": "9b68686a72b44118899d80e980a00b62a9adc6716aa39b23eef344954147b65d",
+    "seed1_rank0.zip": "30d84483a7646a5ebf2de4688041f9f42d48ea4fbba5baadccf2b2baa2ddf084",
+    "seed1_rank0.npz": "8216f72e4e1f4ac1700d9b8fa74bc655772028061d58f00d62bb343f92bb745f",
+    "seed1_rank1.zip": "9a2512947f42f40692d43b3622532255ec275078c9e609dfdfd8e13ece9715f6",
+    "seed1_rank1.npz": "391cd468a28be3a3373855cf62163530b58574afcf5c16c5eb6efe1f492b61fc",
+    "seed2_initial.zip": "d60bc0116fbedd6f6be46c8a0bc8b94ac6de514789140bd9479ebfa2bdfd8f83",
+    "seed2_rank0.zip": "b77fce8939e77d28495cef9ab249743110b2585ea58ead6b97dc42808b09a341",
+    "seed2_rank0.npz": "6e92ba84e5fb9466e4b3b01afa7e2bea1dbb0959ba81f30d908dc30239920ec2",
+    "seed2_rank1.zip": "e048708a998bea3565b1ed393bb5cce8d51281b287d2b1103ca3a530a674a9a6",
+    "seed2_rank1.npz": "a1e06222692b55da9372e78b3443659aab5074ab708dc3204d6a5f1a02914293",
+    "seed3_initial.zip": "ffa3310b3cbb350d14d4a2b0819b1484fd798e0788dce54b0a01155e281eaa13",
+    "seed3_rank0.zip": "7b2fe8428bdfd9bf737496317a25b7c277bf6dacf131166dff2ad0971a4c0420",
+    "seed3_rank0.npz": "abd6fa5a5ed0ab23a819d4db8c3f4e47d8b70ac5315ae592264518d953d291fc",
+    "seed3_rank1.zip": "1f607c1ea638a8102d36b5be1cfbf5a9cc05ba9b984924ccf0aaa8ad2d8ece61",
+    "seed3_rank1.npz": "05b21e8b84900acc714af07f4a506a0fc69c97326f275501081387bcc1cb1856"
+  },
+  "training": "2015 through 2020",
+  "validation": [
+    2021,
+    2022,
+    2023
+  ],
+  "candidate_only": true,
+  "promoted": false
+}

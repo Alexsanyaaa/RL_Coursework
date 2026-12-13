@@ -1,0 +1,297 @@
+{
+  "algorithm": "sac",
+  "controller_layers": [
+    {
+      "op": "linear",
+      "weight": "w0",
+      "bias": "b0"
+    },
+    {
+      "op": "relu"
+    },
+    {
+      "op": "linear",
+      "weight": "w2",
+      "bias": "b2"
+    },
+    {
+      "op": "relu"
+    },
+    {
+      "op": "linear",
+      "weight": "w4",
+      "bias": "b4"
+    },
+    {
+      "op": "tanh"
+    }
+  ],
+  "prior_actors": [
+    {
+      "file": "prior_0.npz",
+      "layers": [
+        {
+          "op": "linear",
+          "weight": "w0",
+          "bias": "b0"
+        },
+        {
+          "op": "relu"
+        },
+        {
+          "op": "linear",
+          "weight": "w2",
+          "bias": "b2"
+        },
+        {
+          "op": "relu"
+        },
+        {
+          "op": "linear",
+          "weight": "w4",
+          "bias": "b4"
+        },
+        {
+          "op": "tanh"
+        }
+      ]
+    },
+    {
+      "file": "prior_1.npz",
+      "layers": [
+        {
+          "op": "linear",
+          "weight": "w0",
+          "bias": "b0"
+        },
+        {
+          "op": "relu"
+        },
+        {
+          "op": "linear",
+          "weight": "w2",
+          "bias": "b2"
+        },
+        {
+          "op": "relu"
+        },
+        {
+          "op": "linear",
+          "weight": "w4",
+          "bias": "b4"
+        },
+        {
+          "op": "tanh"
+        }
+      ]
+    },
+    {
+      "file": "prior_2.npz",
+      "layers": [
+        {
+          "op": "linear",
+          "weight": "w0",
+          "bias": "b0"
+        },
+        {
+          "op": "relu"
+        },
+        {
+          "op": "linear",
+          "weight": "w2",
+          "bias": "b2"
+        },
+        {
+          "op": "relu"
+        },
+        {
+          "op": "linear",
+          "weight": "w4",
+          "bias": "b4"
+        },
+        {
+          "op": "tanh"
+        }
+      ]
+    },
+    {
+      "file": "prior_3.npz",
+      "layers": [
+        {
+          "op": "linear",
+          "weight": "w0",
+          "bias": "b0"
+        },
+        {
+          "op": "relu"
+        },
+        {
+          "op": "linear",
+          "weight": "w2",
+          "bias": "b2"
+        },
+        {
+          "op": "relu"
+        },
+        {
+          "op": "linear",
+          "weight": "w4",
+          "bias": "b4"
+        },
+        {
+          "op": "tanh"
+        }
+      ]
+    },
+    {
+      "file": "prior_4.npz",
+      "layers": [
+        {
+          "op": "linear",
+          "weight": "w0",
+          "bias": "b0"
+        },
+        {
+          "op": "relu"
+        },
+        {
+          "op": "linear",
+          "weight": "w2",
+          "bias": "b2"
+        },
+        {
+          "op": "relu"
+        },
+        {
+          "op": "linear",
+          "weight": "w4",
+          "bias": "b4"
+        },
+        {
+          "op": "tanh"
+        }
+      ]
+    },
+    {
+      "file": "prior_5.npz",
+      "layers": [
+        {
+          "op": "linear",
+          "weight": "w0",
+          "bias": "b0"
+        },
+        {
+          "op": "relu"
+        },
+        {
+          "op": "linear",
+          "weight": "w2",
+          "bias": "b2"
+        },
+        {
+          "op": "relu"
+        },
+        {
+          "op": "linear",
+          "weight": "w4",
+          "bias": "b4"
+        },
+        {
+          "op": "tanh"
+        }
+      ]
+    },
+    {
+      "file": "prior_6.npz",
+      "layers": [
+        {
+          "op": "linear",
+          "weight": "w0",
+          "bias": "b0"
+        },
+        {
+          "op": "relu"
+        },
+        {
+          "op": "linear",
+          "weight": "w2",
+          "bias": "b2"
+        },
+        {
+          "op": "relu"
+        },
+        {
+          "op": "linear",
+          "weight": "w4",
+          "bias": "b4"
+        },
+        {
+          "op": "tanh"
+        }
+      ]
+    },
+    {
+      "file": "prior_7.npz",
+      "layers": [
+        {
+          "op": "linear",
+          "weight": "w0",
+          "bias": "b0"
+        },
+        {
+          "op": "relu"
+        },
+        {
+          "op": "linear",
+          "weight": "w2",
+          "bias": "b2"
+        },
+        {
+          "op": "relu"
+        },
+        {
+          "op": "linear",
+          "weight": "w4",
+          "bias": "b4"
+        },
+        {
+          "op": "tanh"
+        }
+      ]
+    }
+  ],
+  "files": {
+    "controller.npz": "187d4fe801b9dad29c46c4335021c83facd6580cdcb228e26d62463b23c9907d",
+    "prior_0.npz": "b2e097ea752d8829bbcdb213c1bb6edfac5c29a21d2bd8e27f19d1c12a03e548",
+    "prior_1.npz": "fad37438133446d90b49189a87a82354929176ffd833b6759ddf5e28769c7b03",
+    "prior_2.npz": "24d170a6098b1c2d0173f9d3b96f904f608a97eb30997db9e3f74a14baba45ec",
+    "prior_3.npz": "4745425bd4697f9f793b3cde4e87afa66450e2cfc2f90df7f6ef930315f6e987",
+    "prior_4.npz": "787b4f3b1b5178a49da7fabb3ffffec7ec465d01513f1968e8e6bcf2cb39a49a",
+    "prior_5.npz": "61ed63267c8ecc93ddd72625fbf2b611e349767345209c511c9c0925387159cf",
+    "prior_6.npz": "27ae380773c3f6f62ad0073fe443eafed0e451a539e4b65edc1b6b7f3a05444a",
+    "prior_7.npz": "4fff5f2f1b95eedf784666060f1ad31b3ec11136f274286006caad81bf7db430",
+    "selected.zip": "6c79d95fe4771c7cc1909775eeb40e1f1322fbc7970a919d8cfa794b235b5ca7",
+    "initial.zip": "132b3ca2e515e1f7c845a2168e9684c81fe60386480472deb78820c22edd91fd",
+    "last.zip": "6c79d95fe4771c7cc1909775eeb40e1f1322fbc7970a919d8cfa794b235b5ca7"
+  },
+  "max_action_error": 4.172325134277344e-07,
+  "best_trained_step": 8192,
+  "validation_score": 0.298049579748503,
+  "initial_validation": 0.42667016778448535,
+  "candidate_only": true,
+  "promoted": false,
+  "live_modified": false,
+  "forecast_year": 2026,
+  "temperature": 5,
+  "stock_prior": "models/periodic21/2026/sac",
+  "training": "2015-2022",
+  "validation": [
+    2023,
+    2024,
+    2025
+  ],
+  "reward": "100*(net daily log return - equal-stock market log return)",
+  "drawdown_penalty": 0.0,
+  "exact_resume_available": false,
+  "resume_note": "Replay/environment/RNG remain in local archive; selected.zip supports warm-start with new replay, not exact historical resume"
+}

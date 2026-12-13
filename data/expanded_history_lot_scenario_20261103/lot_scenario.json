@@ -1,0 +1,89 @@
+{
+  "version": "native_moex_history_with_explicit_lot_scenario_v1",
+  "purpose": "Enable a transparent full2023-2026 research comparison while older direct daily lot archives are unavailable; do not call assumed lots certified historical metadata",
+  "stocks": "Same owner-approved31 slots, native issue boundaries, real regular-board MOEX quotes; no receipts spliced across identity changes",
+  "fund": "Original frozen LQDT quotes, actual availability from2020-01-20; lot1 scenario before direct records",
+  "lot_priority": [
+    "Exact dated exchange record matching native ISIN",
+    "Published dated SBER/SBERP and GMKN changes",
+    "Explicit frozen original-panel lot for legacy stocks or current instrument lot for additions as an unverified historical scenario"
+  ],
+  "dated_rules": {
+    "SBER": {
+      "before": 10,
+      "after": 1,
+      "effective": "2025-08-01",
+      "source": "https://www.moex.com/n92172"
+    },
+    "SBERP": {
+      "before": 10,
+      "after": 1,
+      "effective": "2025-08-01",
+      "source": "https://www.moex.com/n92172"
+    },
+    "GMKN": {
+      "before_scenario": 1,
+      "after": 10,
+      "effective": "2024-04-08",
+      "source": "https://www.moex.com/n68799?nt=101"
+    }
+  },
+  "uncertainty": "Before the available dated records, unchanged lot intervals remain assumptions. Keep a per-instrument-day evidence flag and count orders/exposure touching assumed metadata. Do not overwrite the original exact-record-only dataset.",
+  "rejected_proxy": "Do not infer historical lots from exchange/broker volume ratios:247 contradictions on770 dated SBER/SBERP comparisons",
+  "prices_and_cashflows": "Reuse audited nominal MOEX histories, explicit splits and existing nominal dividend cashflow ledger; forward fill marks only, never fabricate an executable quote",
+  "quarantine": [
+    "GEMC"
+  ],
+  "costs": {
+    "stock_commission": 0.0005,
+    "lqdt_commission": 0.0005,
+    "monthly_group_rub": 390,
+    "accounts": 10,
+    "monthly_share_rub": 39
+  },
+  "dates": [
+    "2014-01-06",
+    "2026-10-20"
+  ],
+  "selection": "All metadata choices registered before financial replay; no lot/ticker/fund/parameter selection by validation or test returns",
+  "interpretation": "A research execution scenario with real prices and explicit metadata uncertainty; not verified historical broker fills or a production deployment recommendation",
+  "source_and_production_changes": false,
+  "fallback_lots": {
+    "GAZP": 10,
+    "LKOH": 1,
+    "MOEX": 10,
+    "MTSS": 10,
+    "RTKM": 10,
+    "RTKMP": 10,
+    "SBER": 1,
+    "SBERP": 1,
+    "SNGS": 100,
+    "SNGSP": 10,
+    "TATN": 1,
+    "TATNP": 1,
+    "YDEX": 1,
+    "OZON": 1,
+    "T": 1,
+    "MDMG": 1,
+    "RENI": 10,
+    "OZPH": 10,
+    "X5": 1,
+    "HEAD": 1,
+    "POSI": 1,
+    "ASTR": 1,
+    "GEMC": 1,
+    "TRNFP": 1,
+    "PHOR": 1,
+    "NVTK": 1,
+    "ROSN": 1,
+    "CHMF": 1,
+    "NLMK": 10,
+    "GMKN": 10,
+    "PLZL": 1
+  },
+  "evidence_legend": {
+    "0": "historical scenario assumption",
+    "1": "published effective change",
+    "2": "direct dated exchange record"
+  }
+}

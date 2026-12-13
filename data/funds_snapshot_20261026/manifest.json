@@ -1,0 +1,90 @@
+{
+  "instruments": [
+    {
+      "symbol": "TRUR",
+      "ticker": "TRUR@",
+      "uid": "d16d8124-ce0c-4869-9efb-98700332feab",
+      "class_code": "SPBRU",
+      "isin": "RU000A1011U5",
+      "lot": 1,
+      "metadata_first": "2019-12-09T07:00:00Z",
+      "first_observed": "2019-12-09",
+      "last_observed": "2026-10-20",
+      "rows": 1717,
+      "requests": 7,
+      "sha256": "8cc661f7bfab58a712b4c0eb6b35e50aad84f574b00e2206bf1a04e2543aaf86"
+    },
+    {
+      "symbol": "TMOS",
+      "ticker": "TMOS@",
+      "uid": "f509af83-6e71-462f-901f-bcb073f6773b",
+      "class_code": "SPBRU",
+      "isin": "RU000A101X76",
+      "lot": 1,
+      "metadata_first": "2020-08-26T07:00:00Z",
+      "first_observed": "2020-08-26",
+      "last_observed": "2026-10-20",
+      "rows": 1582,
+      "requests": 7,
+      "sha256": "0c51bcec3c6a0bd9f7894b18971d6c38939f4441be36692b8e0becb7e6209dcd"
+    },
+    {
+      "symbol": "TGLD",
+      "ticker": "TGLD@",
+      "uid": "de82be66-3b9b-4612-9572-61e3c6039013",
+      "class_code": "SPBRU",
+      "isin": "RU000A101X50",
+      "lot": 1,
+      "metadata_first": "2021-08-25T07:00:00Z",
+      "first_observed": "2021-08-25",
+      "last_observed": "2026-10-20",
+      "rows": 1233,
+      "requests": 6,
+      "sha256": "69d588d77239106a1c23019854c012660211e593f1381788b64fd183792d26ac"
+    },
+    {
+      "symbol": "TBRU",
+      "ticker": "TBRU@",
+      "uid": "e8acd2fb-6de6-4ea4-9bfb-0daad9b2ed7b",
+      "class_code": "SPBRU",
+      "isin": "RU000A1039N1",
+      "lot": 1,
+      "metadata_first": "2021-07-12T07:00:00Z",
+      "first_observed": "2021-07-12",
+      "last_observed": "2026-10-20",
+      "rows": 1376,
+      "requests": 6,
+      "sha256": "fc4702cf0ce59cce78a04dcba8484becc57cc41bad10e45246f9dbfb4297e93f"
+    },
+    {
+      "symbol": "TOFZ",
+      "ticker": "TOFZ@",
+      "uid": "c5049184-ded4-49d0-8e14-bffefc40a223",
+      "class_code": "SPBRU",
+      "isin": "RU000A10A1L8",
+      "lot": 1,
+      "metadata_first": "2024-12-09T00:00:00Z",
+      "first_observed": "2024-12-09",
+      "last_observed": "2026-10-20",
+      "rows": 529,
+      "requests": 2,
+      "sha256": "a1874a59b66e81a783755b1387631dc876d6edf9cfc5c42bc0b5e3f44732236d"
+    },
+    {
+      "symbol": "TSAV",
+      "ticker": "TSAV",
+      "uid": "9311935a-5221-48d3-ab21-d335aab8f856",
+      "class_code": "SPBRU",
+      "isin": "RU000A10FLY4",
+      "lot": 1,
+      "metadata_first": "2026-07-23T00:00:00Z",
+      "first_observed": "2026-07-23",
+      "last_observed": "2026-10-20",
+      "rows": 64,
+      "requests": 1,
+      "sha256": "dbbe6755691cffe6a92485e3249c11036d214551034f659fc49208f9d7bef724"
+    }
+  ],
+  "live_modified": false,
+  "metadata_correction": "ISIN retrieved by column key; pandas Series.isin method name collision fixed. Raw candle files unchanged."
+}

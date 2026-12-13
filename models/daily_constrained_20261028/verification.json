@@ -1,0 +1,10 @@
+{
+  "all_passed": true,
+  "trainings": 12,
+  "ledgers": 192,
+  "max_attribution_error": 8.702372156221827e-11,
+  "handoff_artifacts": 1837,
+  "gate_passes": 0,
+  "server_contacted": false,
+  "promoted": false
+}

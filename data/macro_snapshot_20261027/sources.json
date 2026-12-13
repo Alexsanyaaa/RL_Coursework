@@ -1,0 +1,206 @@
+[
+  {
+    "path": "raw/usd_2005_2006.xml",
+    "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01%2F01%2F2005&date_req2=31%2F12%2F2006&VAL_NM_RQ=R01235",
+    "sha256": "ddf46a8b8d6288a9adc0fa5eb5c4d8cf03417451f6776dd220a98c390e4537b7",
+    "records": 496
+  },
+  {
+    "path": "raw/usd_2007_2008.xml",
+    "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01%2F01%2F2007&date_req2=31%2F12%2F2008&VAL_NM_RQ=R01235",
+    "sha256": "3e7da9e8c96ac431073bba551d3d8bf5cf2de90e48dc10c1790ae21ceb1fbf68",
+    "records": 498
+  },
+  {
+    "path": "raw/usd_2009_2010.xml",
+    "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01%2F01%2F2009&date_req2=31%2F12%2F2010&VAL_NM_RQ=R01235",
+    "sha256": "d8a0523f084479ab3870ae57cb1e43389a390a479eb7190f61ad003c000e058e",
+    "records": 498
+  },
+  {
+    "path": "raw/usd_2011_2012.xml",
+    "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01%2F01%2F2011&date_req2=31%2F12%2F2012&VAL_NM_RQ=R01235",
+    "sha256": "4d9f612e6c1ab97d87b9c0a6f66b571dc9d52aae0ada4a203b3f4340acbc74d7",
+    "records": 498
+  },
+  {
+    "path": "raw/usd_2013_2014.xml",
+    "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01%2F01%2F2013&date_req2=31%2F12%2F2014&VAL_NM_RQ=R01235",
+    "sha256": "fd1cda028e07cc8678c65275ceaf54661e6452577fc1238eb67a00457dad43de",
+    "records": 493
+  },
+  {
+    "path": "raw/usd_2015_2016.xml",
+    "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01%2F01%2F2015&date_req2=31%2F12%2F2016&VAL_NM_RQ=R01235",
+    "sha256": "f56343f97a04ff538d7bde30213d9fa17d5a575a03d4e46925f809451a753a1c",
+    "records": 495
+  },
+  {
+    "path": "raw/usd_2017_2018.xml",
+    "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01%2F01%2F2017&date_req2=31%2F12%2F2018&VAL_NM_RQ=R01235",
+    "sha256": "b21a0e9f333486aa9bb5a8ba40c59d93aa093ba40f7bad15017def7a24eb4cac",
+    "records": 494
+  },
+  {
+    "path": "raw/usd_2019_2020.xml",
+    "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01%2F01%2F2019&date_req2=31%2F12%2F2020&VAL_NM_RQ=R01235",
+    "sha256": "68663a689cd27cd9a20592f409a39589d3d94e59a188bfa9bbd29d6934f87416",
+    "records": 489
+  },
+  {
+    "path": "raw/usd_2021_2022.xml",
+    "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01%2F01%2F2021&date_req2=31%2F12%2F2022&VAL_NM_RQ=R01235",
+    "sha256": "b5da6952c68e9985de4ca09d9f4cca1ad4bc43f15f550b8c0e853807d6a8fef1",
+    "records": 495
+  },
+  {
+    "path": "raw/usd_2025_2026.xml",
+    "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01%2F01%2F2025&date_req2=20%2F10%2F2026&VAL_NM_RQ=R01235",
+    "sha256": "2dcaffa73d9a2567ff17ea89deb68afca1e9534daa6499203d2661c481a34686",
+    "records": 443
+  },
+  {
+    "path": "raw/usd_2023_2024.xml",
+    "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01%2F01%2F2023&date_req2=31%2F12%2F2024&VAL_NM_RQ=R01235",
+    "sha256": "7025fcc39bebedfb58882e4db8b216be4505bc9885e2f35947beef7d04beadc9",
+    "records": 495
+  },
+  {
+    "path": "raw/eur_2007_2008.xml",
+    "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01%2F01%2F2007&date_req2=31%2F12%2F2008&VAL_NM_RQ=R01239",
+    "sha256": "613b0c42a4548dadbd8c065ae52a1d35098d3396f9329dfd71de18d95a8c2a31",
+    "records": 498
+  },
+  {
+    "path": "raw/eur_2005_2006.xml",
+    "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01%2F01%2F2005&date_req2=31%2F12%2F2006&VAL_NM_RQ=R01239",
+    "sha256": "ab7345323305f64d2c75a1958b6f1ed2d825c761a4f18c97a1806bacf0feba2a",
+    "records": 496
+  },
+  {
+    "path": "raw/eur_2009_2010.xml",
+    "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01%2F01%2F2009&date_req2=31%2F12%2F2010&VAL_NM_RQ=R01239",
+    "sha256": "2804fcaf2f3813c8759266d7e0de16d9ab643a418c7d9826d9ea27d180e3c099",
+    "records": 498
+  },
+  {
+    "path": "raw/eur_2011_2012.xml",
+    "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01%2F01%2F2011&date_req2=31%2F12%2F2012&VAL_NM_RQ=R01239",
+    "sha256": "d21ceb95e346eaeb7e7978c5acfab649527de71d95e0118d5343019caed8dbc7",
+    "records": 498
+  },
+  {
+    "path": "raw/eur_2015_2016.xml",
+    "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01%2F01%2F2015&date_req2=31%2F12%2F2016&VAL_NM_RQ=R01239",
+    "sha256": "91adef21d82497857c73a0e82dbbdb77a2ea28b15f00d486dcec9c1f36c4f5a3",
+    "records": 495
+  },
+  {
+    "path": "raw/eur_2013_2014.xml",
+    "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01%2F01%2F2013&date_req2=31%2F12%2F2014&VAL_NM_RQ=R01239",
+    "sha256": "e3787943c3a5352fd69a38164b1924a49e40335ee31158230b75676aeb4ce48c",
+    "records": 493
+  },
+  {
+    "path": "raw/eur_2019_2020.xml",
+    "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01%2F01%2F2019&date_req2=31%2F12%2F2020&VAL_NM_RQ=R01239",
+    "sha256": "b99f0b23bf70e4db630588140ad18945a46d63a63ceae79d0934195f96c743e5",
+    "records": 489
+  },
+  {
+    "path": "raw/eur_2023_2024.xml",
+    "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01%2F01%2F2023&date_req2=31%2F12%2F2024&VAL_NM_RQ=R01239",
+    "sha256": "737b18fdbb0ed84faab133f4ba5f15b2473190e12ea89c20de217fc1ccaa71bb",
+    "records": 495
+  },
+  {
+    "path": "raw/eur_2017_2018.xml",
+    "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01%2F01%2F2017&date_req2=31%2F12%2F2018&VAL_NM_RQ=R01239",
+    "sha256": "c887f2a9fbaf8f2e4d932769fd1a044527f2741d60e7b843ca684ef94da03ffe",
+    "records": 494
+  },
+  {
+    "path": "raw/eur_2021_2022.xml",
+    "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01%2F01%2F2021&date_req2=31%2F12%2F2022&VAL_NM_RQ=R01239",
+    "sha256": "63dbe238276a08f0055d4d6d765f3e85dc0f753eab1473758702ff0db796b70e",
+    "records": 495
+  },
+  {
+    "path": "raw/eur_2025_2026.xml",
+    "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01%2F01%2F2025&date_req2=20%2F10%2F2026&VAL_NM_RQ=R01239",
+    "sha256": "1d5caf015a3d37accff41988c6f2a2ad4beaedc116df321ac13fb510369baf4b",
+    "records": 443
+  },
+  {
+    "path": "raw/gold_2007_2008.xml",
+    "url": "https://www.cbr.ru/scripts/xml_metall.asp?date_req1=01%2F01%2F2007&date_req2=31%2F12%2F2008",
+    "sha256": "9184b899bb69d752943aae63ed2704e1a95da91b6cbd38a65afe38bbad99a3a3",
+    "records": 498
+  },
+  {
+    "path": "raw/gold_2009_2010.xml",
+    "url": "https://www.cbr.ru/scripts/xml_metall.asp?date_req1=01%2F01%2F2009&date_req2=31%2F12%2F2010",
+    "sha256": "f153331b0f74af7cb9640a46a19fe08e951fb2ad98d77bcfe1ebabac598c6ec2",
+    "records": 498
+  },
+  {
+    "path": "raw/gold_2005_2006.xml",
+    "url": "https://www.cbr.ru/scripts/xml_metall.asp?date_req1=01%2F01%2F2005&date_req2=31%2F12%2F2006",
+    "sha256": "4f06d07a77613a655531a4d34dda7517bc84064a9fe288fdc611efc82a5c70a3",
+    "records": 496
+  },
+  {
+    "path": "raw/gold_2011_2012.xml",
+    "url": "https://www.cbr.ru/scripts/xml_metall.asp?date_req1=01%2F01%2F2011&date_req2=31%2F12%2F2012",
+    "sha256": "d17591abfaa63a9aa6c51fe950126418937ab55965093a42046763400ee17218",
+    "records": 498
+  },
+  {
+    "path": "raw/gold_2015_2016.xml",
+    "url": "https://www.cbr.ru/scripts/xml_metall.asp?date_req1=01%2F01%2F2015&date_req2=31%2F12%2F2016",
+    "sha256": "d2e149532d81bb54e697ad39f61fbb6dccf13d6b018034a80d8dce5847716181",
+    "records": 495
+  },
+  {
+    "path": "raw/gold_2013_2014.xml",
+    "url": "https://www.cbr.ru/scripts/xml_metall.asp?date_req1=01%2F01%2F2013&date_req2=31%2F12%2F2014",
+    "sha256": "38d8dba26434939548218ce50d78b116252d3db8b490e881e517bf02e63a8026",
+    "records": 493
+  },
+  {
+    "path": "raw/gold_2019_2020.xml",
+    "url": "https://www.cbr.ru/scripts/xml_metall.asp?date_req1=01%2F01%2F2019&date_req2=31%2F12%2F2020",
+    "sha256": "87263a8d39e4ca65214359d0006c3acc25466a58ed98688ee6cf36c42d010033",
+    "records": 489
+  },
+  {
+    "path": "raw/gold_2017_2018.xml",
+    "url": "https://www.cbr.ru/scripts/xml_metall.asp?date_req1=01%2F01%2F2017&date_req2=31%2F12%2F2018",
+    "sha256": "da36dfa1895b23c4d47b4f2d263bea864af49b3809b46b858a388a5d67270fec",
+    "records": 494
+  },
+  {
+    "path": "raw/gold_2021_2022.xml",
+    "url": "https://www.cbr.ru/scripts/xml_metall.asp?date_req1=01%2F01%2F2021&date_req2=31%2F12%2F2022",
+    "sha256": "4b49f4dd5f08eb88e29e9601945029757dd21a326af1e2456906f4f3755988ed",
+    "records": 495
+  },
+  {
+    "path": "raw/gold_2023_2024.xml",
+    "url": "https://www.cbr.ru/scripts/xml_metall.asp?date_req1=01%2F01%2F2023&date_req2=31%2F12%2F2024",
+    "sha256": "29d116ffa0ab44accb26d758f8b242b024e204b1743e1730d7a0db0bd78a45f8",
+    "records": 495
+  },
+  {
+    "path": "raw/gold_2025_2026.xml",
+    "url": "https://www.cbr.ru/scripts/xml_metall.asp?date_req1=01%2F01%2F2025&date_req2=20%2F10%2F2026",
+    "sha256": "98ae38b2c57bdc7b21e4d9140bcdc4a561caec291131bf3c840b100db59c961c",
+    "records": 443
+  },
+  {
+    "path": "raw/brent_fred.csv",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU&cosd=2005-01-01&coed=2026-10-20",
+    "sha256": "7bc7a2bcc4a977b2d0d5ae0c019a11ef5e38efcf93f7610c893db963bc0d3b81",
+    "records": 5455
+  }
+]

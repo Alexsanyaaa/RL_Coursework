@@ -1,0 +1,16 @@
+{
+  "symbols": [
+    "TRUR",
+    "TMOS",
+    "TGLD",
+    "TBRU",
+    "TOFZ",
+    "TSAV"
+  ],
+  "end": "2026-10-20",
+  "endpoint": "https://invest-public-api.tbank.ru/rest/tinkoff.public.invest.api.contract.v1.MarketDataService/GetCandles",
+  "catalog_sha256": "6306c7034230b1fe86d4166051e816191b0da4ae7d5909802deec892adad9a21",
+  "history_policy": "Actual candles for exact current UID only; no proxies/backfill. first1dayCandleDate is metadata, not proof of historical account access. Dataset is separate from frozen stock/TMON panel; no model or baseline changes.",
+  "live_modified": false,
+  "orders_sent": false
+}

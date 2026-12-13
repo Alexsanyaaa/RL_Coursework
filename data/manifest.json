@@ -1,0 +1,31 @@
+{
+  "tickers": [
+    "GAZP",
+    "LKOH",
+    "MOEX",
+    "MTSS",
+    "RTKM",
+    "RTKMP",
+    "SBER",
+    "SBERP",
+    "SNGS",
+    "SNGSP",
+    "TATN",
+    "TATNP",
+    "LQDT"
+  ],
+  "first": "2014-01-06",
+  "last": "2026-10-20",
+  "source": "Frozen results_fresh_window_20261020/panel.pkl plus causal FX/calendar from data_active_equity",
+  "original_panel_sha256": "3b69cf3956a71a7db71cb4242caf91222193d5c06bcf3cd78e74a3488469335e",
+  "files": {
+    "dividends.json": "b4a7df0e069a56adbc77f949992649884b6bed69b758c2133bf5684009a98a8b",
+    "panel.npz": "16d6365acf0785216e1dff5b8180d6ae989d94de852415846a461470ee5586e1"
+  },
+  "assumptions": [
+    "Fixed surviving12-stock universe",
+    "Modern lots as a fixed historical scenario",
+    "Pretax dividends; registry+30 calendar day payment proxy",
+    "Not new independent future evidence"
+  ]
+}

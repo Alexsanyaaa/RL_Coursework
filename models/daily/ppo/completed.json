@@ -1,0 +1,9 @@
+{
+  "steps": 8192,
+  "best_trained_step": 4096,
+  "actor_changed": true,
+  "validation_score": 0.3687414298544566,
+  "initial_validation": 0.32120935385774096,
+  "selected_sha256": "49b0e9b45c6328abf67feb7ba74a5f6f1187a2dd4d748bcecaacccd13df89f7a",
+  "live_modified": false
+}

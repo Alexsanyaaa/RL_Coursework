@@ -1,0 +1,22 @@
+{
+  "source": "Official Bank of Russia USD/EUR/gold; EIA Brent via FRED",
+  "source_documentation": [
+    "https://www.cbr.ru/development/sxml/",
+    "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+  ],
+  "availability_assumption_days": {
+    "usd_rub": 1,
+    "eur_rub": 1,
+    "gold_rub_gram": 1,
+    "brent_usd": 7
+  },
+  "vintage_limitation": "Retrieved historical values may contain revisions. Not a verified complete point-in-time vintage archive.",
+  "stock_trading_unchanged": true,
+  "server_contacted": false,
+  "files": {
+    "levels.csv": "543a790e5c227d3efb073c06e773f7b8c6cf727e747bb9b0a45fd06e0fc53764",
+    "aligned_levels.csv": "0640815c6d64526b065f2ed124af52b9e694dedfea6be8f4876760ad32a1f8bf",
+    "sources.json": "b0743b848e9bfbeec2851be6fbd56ad779bd7dd09a4f3a62dc017f0369c9935f",
+    "coverage.csv": "f4f0f52e2f0109b38a9a3b16835436486f0c73f86bea8cebdde1ec436d571b45"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "0": [],
+  "1": [],
+  "2": [],
+  "3": [],
+  "4": [],
+  "5": [],
+  "6": [],
+  "7": [],
+  "8": [],
+  "9": [],
+  "10": [],
+  "11": [],
+  "12": [],
+  "13": [],
+  "14": [
+    {
+      "secid": "T",
+      "tradedate": "2026-04-17",
+      "new_per_old": 10.0,
+      "source": "iss_splits.json"
+    }
+  ],
+  "15": [],
+  "16": [],
+  "17": [],
+  "18": [],
+  "19": [],
+  "20": [],
+  "21": [],
+  "22": [],
+  "23": [
+    {
+      "secid": "TRNFP",
+      "tradedate": "2024-02-21",
+      "new_per_old": 100.0,
+      "source": "iss_splits.json"
+    }
+  ],
+  "24": [
+    {
+      "secid": "PHOR",
+      "tradedate": "2012-03-26",
+      "new_per_old": 10,
+      "source": "https://www.phosagro.ru/press/company/fosagro-soobshchaet-o-nachale-torgov-aktsiyami-posle-drobleniya/"
+    }
+  ],
+  "25": [],
+  "26": [],
+  "27": [],
+  "28": [],
+  "29": [
+    {
+      "secid": "GMKN",
+      "tradedate": "2024-04-08",
+      "new_per_old": 100.0,
+      "source": "iss_splits.json"
+    }
+  ],
+  "30": [
+    {
+      "secid": "PLZL",
+      "tradedate": "2025-03-27",
+      "new_per_old": 10.0,
+      "source": "iss_splits.json"
+    }
+  ]
+}

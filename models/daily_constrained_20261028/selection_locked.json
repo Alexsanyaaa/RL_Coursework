@@ -1,0 +1,101 @@
+{
+  "gates": [
+    {
+      "algorithm": "ppo",
+      "scenarios": [
+        {
+          "scenario": "base",
+          "seed_wins": 3,
+          "checks": {
+            "return_gain": false,
+            "sharpe_gain": false,
+            "seeds": true,
+            "mdd": true,
+            "stock": true,
+            "cash": true
+          },
+          "passes": false
+        },
+        {
+          "scenario": "stress",
+          "seed_wins": 2,
+          "checks": {
+            "return_gain": false,
+            "sharpe_gain": false,
+            "seeds": false,
+            "mdd": true,
+            "stock": true,
+            "cash": true
+          },
+          "passes": false
+        }
+      ],
+      "passes": false
+    },
+    {
+      "algorithm": "sac",
+      "scenarios": [
+        {
+          "scenario": "base",
+          "seed_wins": 3,
+          "checks": {
+            "return_gain": true,
+            "sharpe_gain": true,
+            "seeds": true,
+            "mdd": true,
+            "stock": true,
+            "cash": false
+          },
+          "passes": false
+        },
+        {
+          "scenario": "stress",
+          "seed_wins": 4,
+          "checks": {
+            "return_gain": true,
+            "sharpe_gain": true,
+            "seeds": true,
+            "mdd": true,
+            "stock": true,
+            "cash": false
+          },
+          "passes": false
+        }
+      ],
+      "passes": false
+    },
+    {
+      "algorithm": "td3",
+      "scenarios": [
+        {
+          "scenario": "base",
+          "seed_wins": 1,
+          "checks": {
+            "return_gain": false,
+            "sharpe_gain": false,
+            "seeds": false,
+            "mdd": true,
+            "stock": true,
+            "cash": true
+          },
+          "passes": false
+        },
+        {
+          "scenario": "stress",
+          "seed_wins": 2,
+          "checks": {
+            "return_gain": false,
+            "sharpe_gain": false,
+            "seeds": false,
+            "mdd": true,
+            "stock": true,
+            "cash": true
+          },
+          "passes": false
+        }
+      ],
+      "passes": false
+    }
+  ],
+  "promoted": false
+}

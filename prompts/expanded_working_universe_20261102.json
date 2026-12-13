@@ -1,0 +1,64 @@
+{
+  "status": "development_scope_not_deployed",
+  "algorithms": [
+    "ppo",
+    "sac",
+    "td3"
+  ],
+  "modes": [
+    "periodic21",
+    "daily"
+  ],
+  "legacy_tickers": [
+    "GAZP",
+    "LKOH",
+    "MOEX",
+    "MTSS",
+    "RTKM",
+    "RTKMP",
+    "SBER",
+    "SBERP",
+    "SNGS",
+    "SNGSP",
+    "TATN",
+    "TATNP"
+  ],
+  "required_candidate_coverage": {
+    "YDEX": "Яндекс",
+    "OZON": "Озон",
+    "T": "Т-Технологии",
+    "MDMG": "Мать и дитя",
+    "RENI": "Ренессанс Страхование",
+    "OZPH": "Озон Фармацевтика",
+    "X5": "X5"
+  },
+  "additional_eligible_stocks": true,
+  "review_candidate_tickers": [
+    "YDEX", "OZON", "T", "MDMG", "RENI", "OZPH", "X5", "HEAD", "POSI",
+    "ASTR", "GEMC", "TRNFP", "PHOR", "NVTK", "ROSN", "CHMF", "NLMK", "GMKN", "PLZL"
+  ],
+  "require_all_candidates_in_portfolio": false,
+  "restrict_to_top30": false,
+  "preserve_periodic21_behavior": true,
+  "source_panel": "data/universe_panel_v2",
+  "source_panel_reviewed_for_production": false,
+  "identity_review": [
+    "YNDX→YDEX",
+    "TCSG→T",
+    "FIVE→X5",
+    "OZON old DR→new share",
+    "MDMG DR→Russian share"
+  ],
+  "weights_compatible_without_adaptation": false,
+  "server_modified": false,
+  "excluded_tickers": [
+    "MGNT",
+    "LENT",
+    "IRAO",
+    "PRMD",
+    "SOFL",
+    "DIAS",
+    "DATA"
+  ],
+  "exclusion_priority": "Owner exclusion overrides liquidity/top lists and broad-universe eligibility"
+}

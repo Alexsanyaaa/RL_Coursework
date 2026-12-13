@@ -1,0 +1,90 @@
+{
+  "status": "completed",
+  "workers": 9,
+  "jobs": {
+    "ppo seed0": {
+      "status": "completed",
+      "attempts": 1,
+      "log": "runs\\constrained_daily_training_20261028\\ppo\\seed0\\worker.log",
+      "pid": 39268,
+      "returncode": 0
+    },
+    "ppo seed1": {
+      "status": "completed",
+      "attempts": 1,
+      "log": "runs\\constrained_daily_training_20261028\\ppo\\seed1\\worker.log",
+      "pid": 36364,
+      "returncode": 0
+    },
+    "ppo seed2": {
+      "status": "completed",
+      "attempts": 1,
+      "log": "runs\\constrained_daily_training_20261028\\ppo\\seed2\\worker.log",
+      "pid": 17076,
+      "returncode": 0
+    },
+    "ppo seed3": {
+      "status": "completed",
+      "attempts": 1,
+      "log": "runs\\constrained_daily_training_20261028\\ppo\\seed3\\worker.log",
+      "pid": 32400,
+      "returncode": 0
+    },
+    "sac seed0": {
+      "status": "completed",
+      "attempts": 1,
+      "log": "runs\\constrained_daily_training_20261028\\sac\\seed0\\worker.log",
+      "pid": 19592,
+      "returncode": 0
+    },
+    "sac seed1": {
+      "status": "completed",
+      "attempts": 1,
+      "log": "runs\\constrained_daily_training_20261028\\sac\\seed1\\worker.log",
+      "pid": 39564,
+      "returncode": 0
+    },
+    "sac seed2": {
+      "status": "completed",
+      "attempts": 1,
+      "log": "runs\\constrained_daily_training_20261028\\sac\\seed2\\worker.log",
+      "pid": 29168,
+      "returncode": 0
+    },
+    "sac seed3": {
+      "status": "completed",
+      "attempts": 1,
+      "log": "runs\\constrained_daily_training_20261028\\sac\\seed3\\worker.log",
+      "pid": 28432,
+      "returncode": 0
+    },
+    "td3 seed0": {
+      "status": "completed",
+      "attempts": 1,
+      "log": "runs\\constrained_daily_training_20261028\\td3\\seed0\\worker.log",
+      "pid": 42296,
+      "returncode": 0
+    },
+    "td3 seed1": {
+      "status": "completed",
+      "attempts": 1,
+      "log": "runs\\constrained_daily_training_20261028\\td3\\seed1\\worker.log",
+      "pid": 41616,
+      "returncode": 0
+    },
+    "td3 seed2": {
+      "status": "completed",
+      "attempts": 1,
+      "log": "runs\\constrained_daily_training_20261028\\td3\\seed2\\worker.log",
+      "pid": 27508,
+      "returncode": 0
+    },
+    "td3 seed3": {
+      "status": "completed",
+      "attempts": 1,
+      "log": "runs\\constrained_daily_training_20261028\\td3\\seed3\\worker.log",
+      "pid": 14664,
+      "returncode": 0
+    }
+  }
+}

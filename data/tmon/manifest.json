@@ -1,0 +1,18 @@
+{
+  "ticker": "TMON@",
+  "class_code": "SPBRU",
+  "uid": "498ec3ff-ef27-4729-9703-a5aac48d5789",
+  "isin": "RU000A106DL2",
+  "lot": 1,
+  "first_date": "2025-02-25",
+  "last_date": "2026-10-20",
+  "end": "2026-10-20",
+  "rows": 593,
+  "sha256": "7764eef211189e61c2fee7f7072fa846447fc53c5ca3c0d674abfd415bc7a879",
+  "fetched_at": "2026-10-26T12:24:54.083643+00:00",
+  "source": "T-Invest sandbox MarketDataService/GetCandles; actual TMON@ SPBRU candles only",
+  "commission_buy": 0.0,
+  "commission_sell": 0.0,
+  "commission_source": "https://www.tbank.ru/invest/social/profile/T-Investments/5829945d-56f8-48c5-84aa-ccb30a84b2fc/",
+  "history_policy": "No LQDT substitution, no backward filling before first TMON@ observation; no simulated prelisting return"
+}

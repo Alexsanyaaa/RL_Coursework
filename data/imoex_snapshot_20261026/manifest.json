@@ -1,0 +1,24 @@
+{
+  "symbol": "IMOEX",
+  "board": "SNDX",
+  "source": "https://iss.moex.com/iss/history/engines/stock/markets/index/boards/SNDX/securities/IMOEX.json",
+  "first": "2022-12-01",
+  "last": "2026-10-20",
+  "rows": 989,
+  "files": {
+    "raw_page_0.json": "311fce0887892b64a145b41dadc75d4bec71cc004d5e035eae163fef03526598",
+    "raw_page_100.json": "d795196350a06b6ca9753163509ee32de8ff9cdfc3289e3115c74d6a4ea574dc",
+    "raw_page_200.json": "2bbd529310021c5a9f40682c18266387a99c7309592a122fc0d4b6adef673b8c",
+    "raw_page_300.json": "f74e3c8f20891aaa0d9071d4706e303786e08e815a868a0dd38705c8ba0e712b",
+    "raw_page_400.json": "2ca93a66094cbb791813024c65e580922d4576a7fc53cf76902f99c3a06b89b9",
+    "raw_page_500.json": "243f7915912e9a4c35c297cfece0135e3aee15a23dbdfaad59a4d255c52d0770",
+    "raw_page_600.json": "3dce7790551c336cb5cd1776914b3641bd53273d7a9e648fe1225e7e96b7c895",
+    "raw_page_700.json": "0259cd8de84d34c3e36fe6ad2761580d26d39123e206d139f36d818a7c43e2cb",
+    "raw_page_800.json": "ff530094273eae14b4525a07951a3621f9bd3c90779f3bd34a8b352e870c4d3c",
+    "raw_page_900.json": "a84cbfeb6886b198ebfb5631ea5fb75574c1a44f8db487ec68bdf7c85cccaa3c",
+    "IMOEX.csv": "bc1d8cc5be6e58b6fa07b9fa017067bcb6b4223f79d0ffef9db6be963f72d85b"
+  },
+  "type": "Official price index; no dividend reinvestment, funds, brokerage/slippage or decisions",
+  "historical_data_only": true,
+  "server_contacted": false
+}

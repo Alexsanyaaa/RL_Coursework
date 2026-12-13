@@ -1,0 +1,140 @@
+[
+  {
+    "ticker": "GAZP",
+    "dates": 488,
+    "median_relative_close_difference": 0.0,
+    "max_relative_close_difference": 5.8572014291602414e-05
+  },
+  {
+    "ticker": "LKOH",
+    "dates": 488,
+    "median_relative_close_difference": 0.0,
+    "max_relative_close_difference": 0.0
+  },
+  {
+    "ticker": "MOEX",
+    "dates": 488,
+    "median_relative_close_difference": 0.0,
+    "max_relative_close_difference": 0.0
+  },
+  {
+    "ticker": "MTSS",
+    "dates": 488,
+    "median_relative_close_difference": 0.0,
+    "max_relative_close_difference": 0.00021413276231263545
+  },
+  {
+    "ticker": "RTKM",
+    "dates": 488,
+    "median_relative_close_difference": 0.0,
+    "max_relative_close_difference": 0.0
+  },
+  {
+    "ticker": "RTKMP",
+    "dates": 486,
+    "median_relative_close_difference": 0.0,
+    "max_relative_close_difference": 0.0
+  },
+  {
+    "ticker": "SBER",
+    "dates": 488,
+    "median_relative_close_difference": 0.0,
+    "max_relative_close_difference": 0.0
+  },
+  {
+    "ticker": "SBERP",
+    "dates": 488,
+    "median_relative_close_difference": 0.0,
+    "max_relative_close_difference": 0.0
+  },
+  {
+    "ticker": "SNGS",
+    "dates": 488,
+    "median_relative_close_difference": 0.0,
+    "max_relative_close_difference": 0.0
+  },
+  {
+    "ticker": "SNGSP",
+    "dates": 488,
+    "median_relative_close_difference": 0.0,
+    "max_relative_close_difference": 0.00013719303059400723
+  },
+  {
+    "ticker": "TATN",
+    "dates": 488,
+    "median_relative_close_difference": 0.0,
+    "max_relative_close_difference": 0.0002862049227247976
+  },
+  {
+    "ticker": "TATNP",
+    "dates": 488,
+    "median_relative_close_difference": 0.0,
+    "max_relative_close_difference": 0.00020341741253049328
+  },
+  {
+    "ticker": "RENI",
+    "dates": 486,
+    "median_relative_close_difference": 0.0,
+    "max_relative_close_difference": 0.0002680246582684731
+  },
+  {
+    "ticker": "POSI",
+    "dates": 486,
+    "median_relative_close_difference": 0.0,
+    "max_relative_close_difference": 0.0010606953447259704
+  },
+  {
+    "ticker": "ASTR",
+    "dates": 56,
+    "median_relative_close_difference": 0.0,
+    "max_relative_close_difference": 0.0
+  },
+  {
+    "ticker": "TRNFP",
+    "dates": 488,
+    "median_relative_close_difference": 0.0,
+    "max_relative_close_difference": 0.0001323626737259609
+  },
+  {
+    "ticker": "PHOR",
+    "dates": 488,
+    "median_relative_close_difference": 0.0,
+    "max_relative_close_difference": 0.0
+  },
+  {
+    "ticker": "NVTK",
+    "dates": 488,
+    "median_relative_close_difference": 0.0,
+    "max_relative_close_difference": 0.0005698817495369823
+  },
+  {
+    "ticker": "ROSN",
+    "dates": 488,
+    "median_relative_close_difference": 0.0,
+    "max_relative_close_difference": 0.00010269049086053528
+  },
+  {
+    "ticker": "CHMF",
+    "dates": 488,
+    "median_relative_close_difference": 0.0,
+    "max_relative_close_difference": 0.00033863867253636215
+  },
+  {
+    "ticker": "NLMK",
+    "dates": 488,
+    "median_relative_close_difference": 0.0,
+    "max_relative_close_difference": 0.000141143260409482
+  },
+  {
+    "ticker": "GMKN",
+    "dates": 488,
+    "median_relative_close_difference": 0.0,
+    "max_relative_close_difference": 2.220446049250313e-16
+  },
+  {
+    "ticker": "PLZL",
+    "dates": 488,
+    "median_relative_close_difference": 4.4025721340601454e-05,
+    "max_relative_close_difference": 0.00019535065442477517
+  }
+]
